@@ -126,10 +126,21 @@ function Invitation(){
  async function copyLink(){try{await navigator.clipboard.writeText(window.location.href);setCopied(true);}catch{setCopied(false);}}
  const eventKind=invite.type||invite.event_type||'Perayaan';
  const coverImage=/(ulang|birthday)/i.test(eventKind)?'https://images.unsplash.com/photo-1768767289640-6a79085a9895?auto=format&fit=crop&w=1600&q=90':/aqiqah/i.test(eventKind)?'https://images.unsplash.com/photo-1765956807683-ad558e88f23d?auto=format&fit=crop&w=1600&q=90':'https://images.unsplash.com/photo-1744804298093-07e5cb188a5f?auto=format&fit=crop&w=1600&q=90';
- return <main className={`lux-invitation lux-cinematic tone-${tone} ${opened ? "invitation-opened" : ""}`}>
+ return <main className={`lux-invitation lux-cinematic lux-watercolor tone-${tone} ${opened ? "invitation-opened" : ""}`}>
   <div className={`lux-cover lux-cover-photo ${opened ? "lux-cover-opened" : ""}`} style={{'--cover-image':`url("${coverImage}")`}}>
    <div className="lux-cover-photo-shade"/><div className="lux-cinematic-rays" aria-hidden="true"/><div className="lux-petal-field" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
-   <div className="lux-cover-frame"/>
+   <div className="lux-cover-frame"/><div className="watercolor-venue" aria-hidden="true">
+    <svg viewBox="0 0 760 470" role="presentation">
+     <defs><linearGradient id="wc-wash" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#dce8ee" stopOpacity=".05"/><stop offset=".55" stopColor="#c8dce6" stopOpacity=".56"/><stop offset="1" stopColor="#e8e4d9" stopOpacity=".12"/></linearGradient><filter id="wc-soft"><feGaussianBlur stdDeviation="7"/></filter></defs>
+     <path d="M50 160 Q110 15 250 76 T520 60 Q690 28 720 170 L690 330 Q550 390 390 350 T80 345Z" fill="url(#wc-wash)" opacity=".75" filter="url(#wc-soft)"/>
+     <g fill="#879b63" opacity=".75"><path d="M92 275Q70 190 105 90Q137 190 116 276Z"/><path d="M135 270Q120 165 160 70Q188 175 154 278Z"/><path d="M590 275Q570 175 610 65Q642 175 620 278Z"/><path d="M640 276Q625 180 665 105Q690 190 666 276Z"/></g>
+     <g fill="#aab98c" opacity=".7"><circle cx="82" cy="250" r="33"/><circle cx="145" cy="245" r="28"/><circle cx="610" cy="245" r="34"/><circle cx="678" cy="250" r="29"/><circle cx="210" cy="282" r="25"/><circle cx="548" cy="280" r="28"/></g>
+     <g stroke="#c2a77d" strokeWidth="4" fill="none" opacity=".82"><path d="M268 276V160Q380 20 492 160V276"/><path d="M285 276V164Q380 54 475 164V276"/><path d="M250 160Q380 0 510 160"/><path d="M250 160H510"/><path d="M267 276H493"/></g>
+     <g fill="#e9e5dc" stroke="#c7b48f" strokeWidth="2"><path d="M333 278V177Q380 125 427 177V278Z"/><path d="M322 178Q380 112 438 178"/><path d="M315 278H445"/></g>
+     <g stroke="#b9a17e" strokeWidth="3" fill="none" opacity=".82"><path d="M210 310h38v-48h-38zM202 262h54M218 310v18m22-18v18"/><path d="M512 310h38v-48h-38zM504 262h54M520 310v18m22-18v18"/><path d="M150 345h45m-40-10v20m30-20v20M565 345h45m-40-10v20m30-20v20"/></g>
+     <g fill="#d6c7a7" opacity=".8"><circle cx="260" cy="320" r="4"/><circle cx="500" cy="320" r="4"/><circle cx="380" cy="302" r="5"/></g>
+     <path d="M120 350Q380 325 640 350" fill="none" stroke="#c7b48f" strokeWidth="2" opacity=".55"/>
+    </svg></div>
    <div className="lux-brandline"><span>SUNDAYKALE</span><span>AN INVITATION · {eventKind.toUpperCase()}</span></div>
    <div className="lux-cover-main">
     <span className="lux-kicker">TOGETHER WITH OUR FAMILIES</span>
