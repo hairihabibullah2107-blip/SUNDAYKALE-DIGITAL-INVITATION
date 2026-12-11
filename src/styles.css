@@ -99,3 +99,32 @@ main{animation:page-enter .55s cubic-bezier(.2,.7,.2,1) both}
 @media(max-width:800px){.showcase-heading{grid-template-columns:1fr;gap:18px}.sample-grid{grid-template-columns:1fr 1fr;gap:18px}.sample-card:nth-child(2),.sample-card:nth-child(3){margin-top:0}.sample-card:last-child{grid-column:1/-1;width:calc(50% - 9px);justify-self:center}.sample-photo-wrap{height:310px}.sample-invite-preview{width:88%;padding:20px 14px}}
 @media(max-width:540px){.sample-grid{grid-template-columns:1fr;gap:28px}.sample-card:last-child{grid-column:auto;width:100%}.sample-card:nth-child(2){margin-top:0}.sample-photo-wrap{height:380px}.showcase-foot{align-items:flex-start;gap:16px;flex-direction:column}.sample-invite-preview{width:82%;margin-top:-62px}.showcase-heading h2{font-size:43px}}
 @media(prefers-reduced-motion:reduce){.sample-photo-wrap img,.sample-invite-preview,.lux-gallery-tile img{transition:none!important}.lux-story,.lux-story section{animation:none!important}}
+
+
+/* Photographic premium invitation cover inspired by editorial wedding microsites */
+.lux-cover-photo{background-image:linear-gradient(180deg,rgba(27,20,25,.28),rgba(27,20,25,.2) 35%,rgba(27,20,25,.58)),var(--cover-image);background-position:center;background-size:cover;color:#fff;isolation:isolate}
+.lux-cover-photo:before,.lux-cover-photo:after{border-color:#fff8;z-index:-1}
+.lux-cover-photo-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,22,27,.22),transparent 45%,rgba(30,22,27,.16));z-index:-1}
+.lux-cover-photo .lux-brandline,.lux-cover-photo .lux-cover-footer{color:#fff; text-shadow:0 2px 14px #21182088}
+.lux-cover-photo .lux-brandline span:first-child{color:#fff}
+.lux-cover-photo .lux-kicker,.lux-cover-photo .lux-cover-intro{color:#fff;text-shadow:0 2px 12px #211820aa}
+.lux-cover-photo .lux-cover-main h1{color:#fff;text-shadow:0 4px 28px #21182099}
+.lux-cover-photo .lux-monogram,.lux-cover-photo .lux-date{color:#fff;text-shadow:0 3px 16px #211820aa}
+.lux-cover-photo .lux-cover-rule{background:#ffffffaa}
+.lux-cover-photo .lux-cover-rule i{background:#fff}
+.lux-cover-photo .lux-open-button{background:rgba(255,255,255,.94);border-color:#fff;color:#382b31;box-shadow:0 10px 35px #1d141c44}
+.lux-cover-photo .lux-open-button:hover{background:#382b31;color:#fff;border-color:#382b31}
+.lux-cover-photo .lux-cover-frame{inset:22px;border-color:#ffffff9c;animation:frame-in 1.3s cubic-bezier(.2,.7,.2,1) both}
+.lux-cover-photo:after{width:min(68vw,640px);opacity:.45}
+.lux-cover-photo .lux-cover-main{animation:cover-copy-in 1.15s .15s both}
+.lux-cover-photo .lux-brandline{animation:cover-copy-in .9s .05s both}
+.lux-cover-photo .lux-cover-footer{animation:cover-copy-in .9s .35s both}
+.lux-gallery-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1);z-index:0}
+.lux-gallery-tile:hover img{transform:scale(1.07)}
+.lux-gallery-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#20151a12,#20151a88);z-index:1}
+.lux-gallery-tile span,.lux-gallery-tile b{z-index:2}
+@keyframes cover-copy-in{from{opacity:0;transform:translateY(22px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes cover-photo-drift{from{background-size:100% auto}to{background-size:108% auto}}
+@media(max-width:640px){.lux-cover-photo{min-height:100svh;padding:34px 28px}.lux-cover-photo .lux-cover-frame{inset:13px}.lux-cover-photo .lux-cover-main{padding:48px 0}.lux-cover-photo .lux-cover-main h1{font-size:clamp(43px,12vw,66px)}.lux-cover-photo .lux-brandline,.lux-cover-photo .lux-cover-footer{font-size:6px;letter-spacing:.13em}.lux-cover-photo .lux-cover-footer{align-items:flex-end}.lux-cover-photo .lux-cover-footer span:last-child{text-align:right}}
+@media(prefers-reduced-motion: no-preference){.lux-cover-photo{animation:cover-photo-drift 18s ease-in-out alternate infinite}}
+@media(prefers-reduced-motion: reduce){.lux-cover-photo,.lux-cover-photo *{animation:none!important;transition:none!important}}
