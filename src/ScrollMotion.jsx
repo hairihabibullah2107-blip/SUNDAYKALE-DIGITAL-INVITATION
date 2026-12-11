@@ -1,0 +1,10 @@
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { ArrowUp } from 'lucide-react';
+const SELECTORS = ['main > section','.hero-copy','.hero-visual','.template-card','.feature','.step','.price-card','.editor-panel','.preview-panel','.admin-panel','.metric-card','.admin-heading','.auth-card','.lux-cover-main','.lux-story section','.catalog-tools'].join(',');
+export default function ScrollMotion(){
+ const location=useLocation(); const [progress,setProgress]=useState(0); const [showTop,setShowTop]=useState(false);
+ useEffect(()=>{let frame=0;const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const root=document.documentElement;const max=root.scrollHeight-window.innerHeight;setProgress(max>0?Math.min(100,window.scrollY/max*100):0);setShowTop(window.scrollY>560);});};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',update);window.removeEventListener('resize',update);};},[]);
+ useEffect(()=>{window.scrollTo({top:0,behavior:'instant'});const nodes=document.querySelectorAll(SELECTORS);if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){nodes.forEach(n=>n.classList.add('is-visible'));return;}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:0.12,rootMargin:'0px 0px -45px 0px'});nodes.forEach((node,index)=>{node.classList.add('scroll-reveal');node.style.setProperty('--reveal-delay',String(Math.min(index%4,3)*75)+'ms');observer.observe(node);});return()=>observer.disconnect();},[location.pathname,location.key]);
+ return <><div className="scroll-progress" aria-hidden="true"><span style={{width:progress+'%'}}/></div><button className={showTop?'back-to-top visible':'back-to-top'} onClick={()=>window.scrollTo({top:0,behavior:'smooth'})} aria-label="Kembali ke atas"><ArrowUp size={17}/></button></>;
+}
