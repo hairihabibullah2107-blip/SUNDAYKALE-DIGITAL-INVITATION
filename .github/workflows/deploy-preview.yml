@@ -28,6 +28,19 @@ jobs:
         run: npm install
       - name: Build website
         run: npm run build
+      - name: Install Chromium for browser verification
+        run: npx --yes playwright install --with-deps chromium
+      - name: Verify homepage, catalog, and invitation studio in a real browser
+        run: |
+          npm install --no-save playwright
+          npm run preview -- --host 127.0.0.1 --port 4173 &
+          PREVIEW_PID=$!
+          trap "kill $PREVIEW_PID" EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/SUNDAYKALE-DIGITAL-INVITATION/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/smoke-test.mjs
       - name: SPA fallback for direct route previews
         run: cp dist/index.html dist/404.html
       - name: Configure GitHub Pages
