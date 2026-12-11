@@ -1,66 +1,76 @@
 # SUNDAYKALE — Digital Invitation Studio
 
-**Moments, Made Personal.** A premium digital invitation platform concept for weddings, birthdays, aqiqah, khitan, graduation and family celebrations.
+**Moments, Made Personal.** Platform undangan digital untuk pernikahan, ulang tahun, aqiqah, khitan, wisuda, dan acara keluarga.
 
-## Included in this repository
+## Fitur frontend
 
-- Editorial-style responsive landing page
-- Template collection with category filters and search
-- Invitation Creator Studio with live mobile preview
-- Shareable invitation pages at `/i/:slug`
-- Invitation cover, event details, RSVP and wishes form
-- Admin Command Center with invitation status management
-- Guest RSVP overview
-- Browser-based demo persistence using localStorage
+- Landing page dan katalog template responsif.
+- Sample invitation dengan cover fotografi dan animasi editorial.
+- Creator Studio dengan live mobile preview.
+- Halaman undangan tamu di `/i/:slug`.
+- Countdown, detail acara, galeri, peta, RSVP, ucapan, dan share link.
+- Login/register customer dan dashboard admin.
+- Akses API untuk menyimpan draft, memuat undangan publik, dan menerima RSVP.
 
-## Technology
+## Teknologi
 
-- React 18
-- Vite 6
-- React Router
-- Lucide icons
-- DM Sans + Playfair Display typography
+- React 18, Vite 6, React Router 6.
+- PHP 8.2+ API, PDO, MySQL 8.
+- Session authentication, CSRF token, role checks, prepared statements.
 
-## Run locally
+## Menjalankan frontend
 
 ```bash
 npm install
 npm run dev
-```
-
-Create a production build:
-
-```bash
 npm run build
-npm run preview
 ```
+
+Default API base adalah `/backend/public`. Untuk lokasi backend lain, set `VITE_API_BASE` saat build, misalnya `https://domainanda.com/backend/public`.
 
 ## Routes
 
-| Route | Purpose |
+| Route | Fungsi |
 |---|---|
-| `/` | Marketing homepage |
-| `/templates` | Template collection |
-| `/studio` | Invitation Creator Studio |
-| `/i/:slug` | Guest invitation experience |
-| `/admin` | Admin Command Center |
+| `/` | Website promosi |
+| `/templates` | Katalog template |
+| `/studio` | Creator Studio |
+| `/i/:slug` | Halaman undangan |
+| `/login` | Login/register customer |
+| `/admin-login` | Login administrator |
+| `/admin` | Dashboard admin |
 
-## Deployment to Hostinger (static frontend prototype)
+## Status integrasi
 
-1. Run `npm install` and `npm run build` on a computer with Node.js.
-2. Upload the contents of the generated `dist` folder to the website's `public_html` directory.
-3. Keep the `.htaccess` file from `public/` in the root of `public_html` so direct links to React routes resolve correctly.
+- Customer account: API PHP/MySQL.
+- Creator Studio: membuat draft undangan ke database setelah customer login.
+- Draft preview: endpoint khusus pemilik undangan, memerlukan sesi login.
+- Public invitation: memuat undangan yang berstatus published.
+- RSVP: disimpan melalui API untuk undangan publik; sample lokal tetap menggunakan localStorage.
+- Admin: ringkasan, daftar undangan, status, dan katalog template memakai API.
 
-## Prototype boundary — read before publishing
+## Backend setup
 
-This repository currently contains a **frontend prototype**, not a production-ready SaaS. Demo invitation and RSVP data is stored in the current browser only. It is not shared across devices or users.
+Ikuti `backend/README.md` dan jalankan `database/schema.sql` pada database MySQL staging terlebih dahulu. Isi konfigurasi lokal di `backend/config/local.php` (jangan commit file tersebut), aktifkan HTTPS, lalu buat akun super admin melalui SSH/terminal hosting.
 
-Not yet implemented: secure admin login and role permissions, server-side database, permanent media uploads, real payment processing, email/WhatsApp delivery, persistent guest lists, QR scanning and production analytics. The admin screen is a visual/functional prototype and must not be treated as a secure admin system.
+Endpoint penting:
+- `GET /api/v1/health`
+- `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`
+- `GET /api/v1/templates`
+- `POST /api/v1/me/invitations`, `PATCH /api/v1/me/invitations/{id}`
+- `GET /api/v1/me/invitations/slug/{slug}` (preview draft pemilik)
+- `POST /api/v1/me/invitations/{id}/publish`
+- `GET /api/v1/invitations/{slug}`, `POST /api/v1/invitations/{slug}/rsvp`
+- `GET /api/v1/admin/overview`, `GET /api/v1/admin/invitations`, `GET /api/v1/admin/templates`
 
-## Recommended production architecture
+## Belum siap produksi
 
-For Hostinger shared hosting, the next phase should add a Laravel + MySQL backend (or a compatible PHP API), secure sessions, role-based access, server-side validation, file storage and payment-provider integration. The React frontend can continue to be deployed as static assets. Never expose database passwords, payment secrets or privileged API keys in browser code.
+Jangan menerima pembayaran atau menjual akses sebagai layanan otomatis sebelum semua poin ini selesai dan diuji di hosting:
+- Upload foto/audio permanen dengan validasi MIME, ukuran, dan akses file.
+- Pengelolaan template penuh dari admin (create/edit/delete + media upload).
+- Manajemen tamu, personalisasi nama tamu, QR check-in.
+- Payment gateway dan verifikasi webhook.
+- Rate limiting login/RSVP, audit log, backup dan pemulihan database.
+- Pengujian integrasi PHP/MySQL, session lintas frontend/backend, keamanan, dan alur end-to-end di domain HTTPS.
 
-## Product direction
-
-SUNDAYKALE is designed to feel like a creative invitation studio: one place to design, publish and manage meaningful celebrations.
+GitHub Pages hanya dipakai untuk preview frontend. API PHP membutuhkan hosting PHP/MySQL tersendiri; jangan menganggap preview Pages sebagai layanan produksi yang sudah terhubung ke database.
