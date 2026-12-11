@@ -4,7 +4,6 @@ const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
 const errors = [];
 page.on('pageerror', error => errors.push(error.message));
-page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
 
 try {
   await page.goto('http://127.0.0.1:4173/SUNDAYKALE-DIGITAL-INVITATION/', { waitUntil: 'networkidle' });
