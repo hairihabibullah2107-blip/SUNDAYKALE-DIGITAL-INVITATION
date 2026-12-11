@@ -70,8 +70,10 @@ function Invitation(){
  }
  async function copyLink(){try{await navigator.clipboard.writeText(window.location.href);setCopied(true);}catch{setCopied(false);}}
  const eventKind=invite.type||invite.event_type||'Perayaan';
+ const coverImage=eventKind.toLowerCase().includes('ulang')?'https://images.unsplash.com/photo-1768767289640-6a79085a9895?auto=format&fit=crop&w=1600&q=90':eventKind.toLowerCase().includes('aqiqah')?'https://images.unsplash.com/photo-1765956807683-ad558e88f23d?auto=format&fit=crop&w=1600&q=90':'https://images.unsplash.com/photo-1744804298093-07e5cb188a5f?auto=format&fit=crop&w=1600&q=90';
  return <main className={`lux-invitation tone-${tone}`}>
-  <div className="lux-cover">
+  <div className="lux-cover lux-cover-photo" style={{'--cover-image':`url("${coverImage}")`}}>
+   <div className="lux-cover-photo-shade"/>
    <div className="lux-cover-frame"/>
    <div className="lux-brandline"><span>SUNDAYKALE</span><span>AN INVITATION · {eventKind.toUpperCase()}</span></div>
    <div className="lux-cover-main">
