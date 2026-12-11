@@ -414,3 +414,8 @@ main{animation:page-enter .55s cubic-bezier(.2,.7,.2,1) both}
 .design-pastel-garden .design-option-art b:before{border-radius:55% 55% 0 0;border-color:#b7a08d}
 @media(max-width:640px){.lux-watercolor .watercolor-venue{height:230px;margin-top:26px}.lux-watercolor .lux-cover-photo{padding:14px 18px 28px}.lux-watercolor .lux-cover-main h1{font-size:54px}.lux-watercolor .lux-cover-frame{inset:12px}.invitation-ornaments span{font-size:32px}.phone-design-art{height:180px!important}}
 @media(prefers-reduced-motion:reduce){.invitation-ornaments span,.invitation-ornaments i{animation:none!important}.lux-watercolor .watercolor-venue{animation:none;opacity:1;transform:none}}
+
+
+.lux-customize-link{position:relative;z-index:5;display:flex;width:max-content;align-items:center;gap:7px;margin:14px auto 0;padding:8px 12px;border:1px solid color-mix(in srgb,var(--wc-ink) 28%,transparent);color:var(--wc-ink);font-size:8px;letter-spacing:.16em;text-decoration:none;background:#ffffffa8}
+.lux-customize-link:hover{background:#fff;transform:translateY(-1px)}
+@media(max-width:480px){.lux-customize-link{font-size:7px;margin-top:10px}}
