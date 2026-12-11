@@ -122,6 +122,72 @@ try {
         json_response(['data'=>['message'=>'Konfirmasi kehadiran berhasil diterima.']], 201);
     }
 
+    if ($path === '/api/v1/me/invitations' && $method === 'GET') {
+        $user = require_auth();
+        $stmt = db()->prepare('SELECT id,slug,event_type,title,status,event_start_at,venue_name,created_at,updated_at FROM invitations WHERE owner_id=:owner ORDER BY updated_at DESC LIMIT 100');
+        $stmt->execute(['owner'=>$user['id']]);
+        json_response(['data'=>$stmt->fetchAll()]);
+    }
+
+    if ($path === '/api/v1/me/invitations' && $method === 'POST') {
+        $user = require_auth(); require_csrf();
+        $input = request_json();
+        $title = trim((string)($input['title'] ?? ''));
+        $slug = strtolower(trim((string)($input['slug'] ?? '')));
+        $type = trim((string)($input['event_type'] ?? 'other'));
+        $content = $input['content'] ?? [];
+        if ($title === '' || !preg_match('/^[a-z0-9-]{3,180}$/',$slug) || !is_array($content)) {
+            json_response(['error'=>['code'=>'VALIDATION_ERROR','message'=>'Judul, slug, atau konten undangan tidak valid.']], 422);
+        }
+        $stmt = db()->prepare("INSERT INTO invitations (owner_id,template_id,slug,event_type,title,status,event_start_at,venue_name,venue_address,maps_url,content) VALUES (:owner,:template,:slug,:type,:title,'draft',:start,:venue,:address,:maps,:content)");
+        try {
+            $stmt->execute([
+                'owner'=>$user['id'],
+                'template'=>!empty($input['template_id']) ? (int)$input['template_id'] : null,
+                'slug'=>$slug,
+                'type'=>$type,
+                'title'=>$title,
+                'start'=>!empty($input['event_start_at']) ? $input['event_start_at'] : null,
+                'venue'=>trim((string)($input['venue_name'] ?? '')) ?: null,
+                'address'=>trim((string)($input['venue_address'] ?? '')) ?: null,
+                'maps'=>trim((string)($input['maps_url'] ?? '')) ?: null,
+                'content'=>json_encode($content, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)
+            ]);
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') json_response(['error'=>['code'=>'SLUG_EXISTS','message'=>'Alamat undangan sudah digunakan.']], 409);
+            throw $e;
+        }
+        json_response(['data'=>['id'=>(int)db()->lastInsertId(),'slug'=>$slug,'status'=>'draft']], 201);
+    }
+
+    if (preg_match('#^/api/v1/me/invitations/(\\d+)$#', $path, $m) && $method === 'PATCH') {
+        $user = require_auth(); require_csrf();
+        $id = (int)$m[1]; $input = request_json();
+        $check = db()->prepare('SELECT id FROM invitations WHERE id=:id AND owner_id=:owner LIMIT 1');
+        $check->execute(['id'=>$id,'owner'=>$user['id']]);
+        if (!$check->fetch()) json_response(['error'=>['code'=>'NOT_FOUND','message'=>'Undangan tidak ditemukan.']], 404);
+        $fields = []; $params = ['id'=>$id,'owner'=>$user['id']];
+        $map = ['title'=>'title','event_type'=>'event_type','event_start_at'=>'event_start_at','venue_name'=>'venue_name','venue_address'=>'venue_address','maps_url'=>'maps_url'];
+        foreach ($map as $key=>$column) {
+            if (array_key_exists($key,$input)) { $fields[]=$column.'=:'.$key; $params[$key]=$input[$key]; }
+        }
+        if (array_key_exists('content',$input) && is_array($input['content'])) {
+            $fields[]='content=:content'; $params['content']=json_encode($input['content'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        }
+        if (!$fields) json_response(['data'=>['message'=>'Tidak ada perubahan.']]);
+        $sql='UPDATE invitations SET '.implode(', ',$fields).' WHERE id=:id AND owner_id=:owner';
+        db()->prepare($sql)->execute($params);
+        json_response(['data'=>['message'=>'Undangan berhasil diperbarui.']]);
+    }
+
+    if (preg_match('#^/api/v1/me/invitations/(\\d+)/publish$#', $path, $m) && $method === 'POST') {
+        $user = require_auth(); require_csrf();
+        $stmt = db()->prepare("UPDATE invitations SET status='published', published_at=NOW() WHERE id=:id AND owner_id=:owner AND status IN ('draft','review')");
+        $stmt->execute(['id'=>(int)$m[1],'owner'=>$user['id']]);
+        if ($stmt->rowCount() < 1) json_response(['error'=>['code'=>'PUBLISH_FAILED','message'=>'Undangan tidak ditemukan atau tidak dapat diterbitkan.']], 404);
+        json_response(['data'=>['message'=>'Undangan berhasil diterbitkan.']]);
+    }
+
     if ($path === '/api/v1/admin/overview' && $method === 'GET') {
         require_auth(['admin','super_admin']);
         $counts = db()->query("SELECT COUNT(*) total, SUM(status='published') published, SUM(status='draft') drafts FROM invitations")->fetch();
