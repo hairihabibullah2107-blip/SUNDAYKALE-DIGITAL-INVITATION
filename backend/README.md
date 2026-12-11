@@ -22,6 +22,10 @@ Jangan pernah mengunggah file local.php, password database, atau kredensial pemb
 - POST /api/v1/auth/login — login berbasis session.
 - POST /api/v1/auth/logout — logout dengan CSRF.
 - GET /api/v1/me — profil sesi aktif.
+- GET /api/v1/me/invitations — daftar undangan milik customer.
+- POST /api/v1/me/invitations — membuat draft undangan.
+- PATCH /api/v1/me/invitations/{id} — memperbarui detail/konten undangan milik sendiri.
+- POST /api/v1/me/invitations/{id}/publish — menerbitkan draft milik sendiri.
 - GET /api/v1/templates?event_type=wedding — katalog template terbit.
 - GET /api/v1/invitations/{slug} — undangan publik yang sudah diterbitkan.
 - POST /api/v1/invitations/{slug}/rsvp — simpan RSVP.
