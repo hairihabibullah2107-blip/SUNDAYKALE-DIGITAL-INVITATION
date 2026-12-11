@@ -9,6 +9,49 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      html,body{margin:0;min-height:100%;background:#f7f3ee;color:#292329;font-family:'DM Sans',Arial,sans-serif}
+      .boot-card{min-height:100vh;display:grid;place-items:center;padding:28px;box-sizing:border-box}
+      .boot-inner{width:min(520px,100%);padding:36px;background:#fff;border:1px solid #e5ddd6;box-shadow:0 18px 60px #33222a12;box-sizing:border-box}
+      .boot-kicker{font-size:10px;letter-spacing:.22em;color:#986b6c}
+      .boot-inner h1{font:500 34px/1.15 'Playfair Display',Georgia,serif;margin:18px 0 12px}
+      .boot-inner p{font-size:13px;line-height:1.8;color:#756c6b}
+      .boot-error{display:none;margin-top:18px;padding:14px;background:#fff3f1;border:1px solid #edc9c2;color:#783d35;font:12px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+    </style>
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+  <body>
+    <div id="root">
+      <main class="boot-card"><section class="boot-inner">
+        <span class="boot-kicker">SUNDAYKALE · DIGITAL INVITATION STUDIO</span>
+        <h1>Menyiapkan pengalaman undanganmu.</h1>
+        <p>Halaman sedang dimuat. Mohon tunggu sebentar.</p>
+        <div id="boot-error" class="boot-error" role="alert"></div>
+      </section></main>
+    </div>
+    <script>
+      (function(){
+        var timer=setTimeout(function(){
+          var box=document.getElementById('boot-error');
+          if(box && document.getElementById('root') && document.getElementById('root').querySelector('.boot-card')){
+            box.style.display='block';
+            box.textContent='Aplikasi belum berhasil dijalankan. Coba muat ulang dengan Ctrl + F5. Jika tetap terjadi, kirim tangkapan layar ini kepada tim pengembang.';
+          }
+        },9000);
+        window.addEventListener('error',function(e){
+          var box=document.getElementById('boot-error');
+          if(box && document.getElementById('root') && document.getElementById('root').querySelector('.boot-card')){
+            clearTimeout(timer);box.style.display='block';
+            box.textContent='Gagal memuat: '+(e.message||'kesalahan JavaScript')+(e.filename?'\\n'+e.filename+':'+e.lineno:'');
+          }
+        });
+        window.addEventListener('unhandledrejection',function(e){
+          var box=document.getElementById('boot-error');
+          if(box && document.getElementById('root') && document.getElementById('root').querySelector('.boot-card')){
+            clearTimeout(timer);box.style.display='block';box.textContent='Gagal menjalankan aplikasi: '+String(e.reason||'unknown error');
+          }
+        });
+      })();
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
