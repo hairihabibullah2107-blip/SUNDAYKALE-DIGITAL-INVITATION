@@ -1,0 +1,15 @@
+<?php
+// Salin file ini menjadi local.php, lalu isi sesuai detail database dari panel hosting.
+// Jangan pernah mengunggah local.php yang berisi kredensial ke GitHub.
+return [
+    'APP_ENV' => 'production',
+    'APP_DEBUG' => 'false',
+    'APP_TIMEZONE' => 'Asia/Makassar',
+    'SESSION_NAME' => 'sundaykale_session',
+    'DB_HOST' => 'localhost',
+    'DB_PORT' => '3306',
+    'DB_NAME' => 'ISI_NAMA_DATABASE',
+    'DB_USER' => 'ISI_USERNAME_DATABASE',
+    'DB_PASS' => 'ISI_PASSWORD_DATABASE',
+    'CORS_ORIGIN' => 'https://domain-anda.com',
+];
