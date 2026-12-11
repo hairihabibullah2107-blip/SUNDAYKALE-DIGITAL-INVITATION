@@ -78,6 +78,7 @@ function Studio(){
  </form>
  <div className="preview-panel"><div className="preview-top"><span><Eye size={15}/> LIVE PREVIEW</span><span>MOBILE VIEW · 390 PX</span></div><div className="phone-frame"><div className="phone-screen"><div className="phone-topline">SUNDAYKALE INVITATION</div><Art tone={tone} large/><div className="phone-invite-copy"><span>YOU ARE INVITED TO</span><h2>{form.title||'Your beautiful day'}</h2><i>{form.date?new Date(form.date+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'Date to be announced'}</i><p>{form.message}</p><div className="phone-details"><span><Clock3 size={14}/>{form.time} WITA</span><span><MapPin size={14}/>{form.venue||'Lokasi acara'}</span></div><div className="phone-rsvp">KONFIRMASI KEHADIRAN</div></div></div></div><p className="preview-caption">Pratinjau konsep · detail dapat disunting kembali melalui akun.</p></div></div></div></main><Footer/></>;
 }
+function BotanicalScene({variant='rose'}){return <div className={`lux-botanical-scene botanical-${variant}`} aria-hidden="true"><i/><i/><i/><i/><i/><i/></div>}
 function Invitation(){
  const {slug}=useParams();
  const [items]=useInvites();
@@ -125,9 +126,9 @@ function Invitation(){
  async function copyLink(){try{await navigator.clipboard.writeText(window.location.href);setCopied(true);}catch{setCopied(false);}}
  const eventKind=invite.type||invite.event_type||'Perayaan';
  const coverImage=/(ulang|birthday)/i.test(eventKind)?'https://images.unsplash.com/photo-1768767289640-6a79085a9895?auto=format&fit=crop&w=1600&q=90':/aqiqah/i.test(eventKind)?'https://images.unsplash.com/photo-1765956807683-ad558e88f23d?auto=format&fit=crop&w=1600&q=90':'https://images.unsplash.com/photo-1744804298093-07e5cb188a5f?auto=format&fit=crop&w=1600&q=90';
- return <main className={`lux-invitation tone-${tone} ${opened ? "invitation-opened" : ""}`}>
+ return <main className={`lux-invitation lux-cinematic tone-${tone} ${opened ? "invitation-opened" : ""}`}>
   <div className={`lux-cover lux-cover-photo ${opened ? "lux-cover-opened" : ""}`} style={{'--cover-image':`url("${coverImage}")`}}>
-   <div className="lux-cover-photo-shade"/><div className="lux-petal-field" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
+   <div className="lux-cover-photo-shade"/><div className="lux-cinematic-rays" aria-hidden="true"/><div className="lux-petal-field" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
    <div className="lux-cover-frame"/>
    <div className="lux-brandline"><span>SUNDAYKALE</span><span>AN INVITATION · {eventKind.toUpperCase()}</span></div>
    <div className="lux-cover-main">
@@ -142,24 +143,24 @@ function Invitation(){
    <div className="lux-cover-footer"><span>{host}</span><span>MADE WITH LOVE · SK STUDIO</span></div>
   </div>
   {opened&&<div className="lux-story">
-   <section className="lux-welcome">
+   <section className="lux-welcome"><BotanicalScene variant="rose"/>
     <span className="lux-kicker">A NOTE FROM THE HOST</span>
     <div className="lux-ornament">❧</div>
     <h2>Merupakan suatu kehormatan dan kebahagiaan bagi kami untuk berbagi hari istimewa ini bersama Anda.</h2>
     <p>Dengan penuh rasa syukur, kami mengundang Anda untuk hadir, merayakan, dan menjadi bagian dari momen yang akan selalu kami kenang.</p>
     <span className="lux-signature">{host}</span>
    </section>
-   <section className="lux-count-section">
+   <section className="lux-count-section"><BotanicalScene variant="champagne"/>
     <span className="lux-kicker">SAVE THE DATE</span><h2>Counting the moments</h2>
     {countdown?<div className="lux-countdown">{[['HARI',countdown.days],['JAM',countdown.hours],['MENIT',countdown.minutes],['DETIK',countdown.seconds]].map(([label,value])=><div key={label}><b>{String(value).padStart(2,'0')}</b><span>{label}</span></div>)}</div>:<p className="lux-date">{dateLabel}</p>}
    </section>
-   <section className="lux-event-section">
+   <section className="lux-event-section"><BotanicalScene variant="ivory"/>
     <span className="lux-kicker">THE CELEBRATION</span><h2>Join us for the day</h2>
     <div className="lux-event-card"><div className="lux-event-index">01 / THE EVENT</div><h3>{invite.title}</h3><div className="lux-event-detail"><CalendarDays/><span>{dateLabel}</span></div><div className="lux-event-detail"><Clock3/><span>{invite.time||'Waktu acara menyusul'}</span></div><div className="lux-event-detail"><MapPin/><span>{venue}</span></div>{mapUrl&&<a className="lux-map-link" href={mapUrl} target="_blank" rel="noreferrer">DIRECTIONS & LOCATION <ArrowUpRight size={14}/></a>}</div>
    </section>
-   <section className="lux-gallery-section"><span className="lux-kicker">THE MOMENTS</span><h2>Little pieces of our story</h2><div className="lux-gallery"><div className="lux-gallery-tile tile-one"><img src="https://images.unsplash.com/photo-1744804298093-07e5cb188a5f?auto=format&fit=crop&w=1000&q=85" alt="Momen pasangan pengantin" loading="lazy"/><span>01</span><b>A moment<br/>to cherish</b></div><div className="lux-gallery-tile tile-two"><img src="https://images.unsplash.com/photo-1768767289640-6a79085a9895?auto=format&fit=crop&w=700&q=85" alt="Momen perayaan keluarga" loading="lazy"/><span>02</span><b>Made of<br/>memories</b></div><div className="lux-gallery-tile tile-three"><img src="https://images.unsplash.com/photo-1765956807683-ad558e88f23d?auto=format&fit=crop&w=700&q=85" alt="Keluarga bersama bayi" loading="lazy"/><span>03</span><b>With all<br/>our hearts</b></div></div><p className="lux-gallery-note">Foto di atas merupakan foto contoh. Galeri personal mengikuti foto yang disediakan pemilik acara.</p></section>
-   <section className="lux-rsvp-section"><span className="lux-kicker">KINDLY RESPOND</span><h2>Will you join us?</h2><p>Mohon konfirmasi kehadiran Anda melalui formulir berikut.</p>{rsvpError&&<p className="auth-message" role="alert">{rsvpError}</p>}{sent?<div className="lux-success"><Check/>Terima kasih, konfirmasi Anda telah diterima.</div>:<form className="lux-rsvp-form" onSubmit={rsvp}><label>Nama lengkap<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Tuliskan nama Anda"/></label><label>Konfirmasi kehadiran<select value={attendance} onChange={e=>setAttendance(e.target.value)}><option>Hadir</option><option>Belum dapat hadir</option></select></label><label>Jumlah tamu<select value={guestCount} onChange={e=>setGuestCount(e.target.value)}><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option></select></label><label>Ucapan & doa<textarea rows="3" value={wish} onChange={e=>setWish(e.target.value)} placeholder="Tulis pesan terbaik Anda..."/></label><button className="lux-submit">KIRIM KONFIRMASI <ArrowRight size={15}/></button></form>}</section>
-   <section className="lux-closing"><div className="lux-ornament">✳</div><h2>We look forward<br/>to seeing you.</h2><p>Terima kasih telah menjadi bagian dari cerita kami.</p><button onClick={copyLink} className="lux-share">{copied?'LINK COPIED':'SHARE THIS INVITATION'} <Copy size={14}/></button><span className="lux-signature">{invite.title}</span></section>
+   <section className="lux-gallery-section"><BotanicalScene variant="sage"/><span className="lux-kicker">THE MOMENTS</span><h2>Little pieces of our story</h2><div className="lux-gallery"><div className="lux-gallery-tile tile-one"><img src="https://images.unsplash.com/photo-1744804298093-07e5cb188a5f?auto=format&fit=crop&w=1000&q=85" alt="Momen pasangan pengantin" loading="lazy"/><span>01</span><b>A moment<br/>to cherish</b></div><div className="lux-gallery-tile tile-two"><img src="https://images.unsplash.com/photo-1768767289640-6a79085a9895?auto=format&fit=crop&w=700&q=85" alt="Momen perayaan keluarga" loading="lazy"/><span>02</span><b>Made of<br/>memories</b></div><div className="lux-gallery-tile tile-three"><img src="https://images.unsplash.com/photo-1765956807683-ad558e88f23d?auto=format&fit=crop&w=700&q=85" alt="Keluarga bersama bayi" loading="lazy"/><span>03</span><b>With all<br/>our hearts</b></div></div><p className="lux-gallery-note">Foto di atas merupakan foto contoh. Galeri personal mengikuti foto yang disediakan pemilik acara.</p></section>
+   <section className="lux-rsvp-section"><BotanicalScene variant="rose"/><span className="lux-kicker">KINDLY RESPOND</span><h2>Will you join us?</h2><p>Mohon konfirmasi kehadiran Anda melalui formulir berikut.</p>{rsvpError&&<p className="auth-message" role="alert">{rsvpError}</p>}{sent?<div className="lux-success"><Check/>Terima kasih, konfirmasi Anda telah diterima.</div>:<form className="lux-rsvp-form" onSubmit={rsvp}><label>Nama lengkap<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Tuliskan nama Anda"/></label><label>Konfirmasi kehadiran<select value={attendance} onChange={e=>setAttendance(e.target.value)}><option>Hadir</option><option>Belum dapat hadir</option></select></label><label>Jumlah tamu<select value={guestCount} onChange={e=>setGuestCount(e.target.value)}><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option></select></label><label>Ucapan & doa<textarea rows="3" value={wish} onChange={e=>setWish(e.target.value)} placeholder="Tulis pesan terbaik Anda..."/></label><button className="lux-submit">KIRIM KONFIRMASI <ArrowRight size={15}/></button></form>}</section>
+   <section className="lux-closing"><BotanicalScene variant="champagne"/><div className="lux-ornament">✳</div><h2>We look forward<br/>to seeing you.</h2><p>Terima kasih telah menjadi bagian dari cerita kami.</p><button onClick={copyLink} className="lux-share">{copied?'LINK COPIED':'SHARE THIS INVITATION'} <Copy size={14}/></button><span className="lux-signature">{invite.title}</span></section>
    <footer className="lux-footer">CRAFTED WITH CARE BY <b>SUNDAYKALE</b><span>© 2026 · ALL RIGHTS RESERVED</span></footer>
   </div>}
  </main>
