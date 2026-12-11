@@ -188,6 +188,68 @@ try {
         json_response(['data'=>['message'=>'Undangan berhasil diterbitkan.']]);
     }
 
+    if ($path === '/api/v1/admin/invitations' && $method === 'GET') {
+        require_auth(['admin','super_admin']);
+        $stmt = db()->query("SELECT i.id,i.slug,i.event_type,i.title,i.status,i.event_start_at,i.venue_name,i.created_at,u.name AS owner_name,u.email AS owner_email,(SELECT COUNT(*) FROM rsvps r WHERE r.invitation_id=i.id) AS rsvp_count FROM invitations i JOIN users u ON u.id=i.owner_id ORDER BY i.created_at DESC LIMIT 250");
+        json_response(['data'=>$stmt->fetchAll()]);
+    }
+
+    if (preg_match('#^/api/v1/admin/invitations/(\\d+)$#', $path, $m) && $method === 'PATCH') {
+        require_auth(['admin','super_admin']); require_csrf();
+        $input=request_json(); $id=(int)$m[1];
+        $allowed=['draft','review','published','archived','expired'];
+        if (isset($input['status']) && !in_array($input['status'],$allowed,true)) json_response(['error'=>['code'=>'VALIDATION_ERROR','message'=>'Status tidak valid.']],422);
+        $fields=[]; $params=['id'=>$id];
+        foreach (['status','title','event_start_at','venue_name','venue_address','maps_url'] as $key) {
+            if (array_key_exists($key,$input)) { $fields[]=$key.'=:'.$key; $params[$key]=$input[$key]; }
+        }
+        if (array_key_exists('content',$input) && is_array($input['content'])) { $fields[]='content=:content'; $params['content']=json_encode($input['content'],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR); }
+        if (!$fields) json_response(['data'=>['message'=>'Tidak ada perubahan.']]);
+        if (($input['status'] ?? '')==='published') $fields[]='published_at=COALESCE(published_at,NOW())';
+        db()->prepare('UPDATE invitations SET '.implode(',',$fields).' WHERE id=:id')->execute($params);
+        json_response(['data'=>['message'=>'Undangan berhasil diperbarui.']]);
+    }
+
+    if (preg_match('#^/api/v1/admin/invitations/(\\d+)$#', $path, $m) && $method === 'DELETE') {
+        require_auth(['super_admin']); require_csrf();
+        db()->prepare("UPDATE invitations SET status='archived' WHERE id=:id")->execute(['id'=>(int)$m[1]]);
+        json_response(['data'=>['message'=>'Undangan diarsipkan.']]);
+    }
+
+    if (preg_match('#^/api/v1/admin/invitations/(\\d+)/rsvps$#', $path, $m) && $method === 'GET') {
+        require_auth(['admin','super_admin']);
+        $stmt=db()->prepare('SELECT id,guest_name,attendance,guest_count,message,submitted_at FROM rsvps WHERE invitation_id=:id ORDER BY submitted_at DESC LIMIT 1000');
+        $stmt->execute(['id'=>(int)$m[1]]);
+        json_response(['data'=>$stmt->fetchAll()]);
+    }
+
+    if ($path === '/api/v1/admin/templates' && $method === 'GET') {
+        require_auth(['admin','super_admin']);
+        $stmt=db()->query('SELECT id,name,slug,event_type,description,thumbnail_path,preview_path,theme_config,base_price,is_premium,is_published,sort_order FROM templates ORDER BY sort_order,id DESC');
+        json_response(['data'=>$stmt->fetchAll()]);
+    }
+
+    if (preg_match('#^/api/v1/admin/templates/(\\d+)$#', $path, $m) && $method === 'PATCH') {
+        require_auth(['admin','super_admin']); require_csrf();
+        $input=request_json(); $id=(int)$m[1]; $fields=[]; $params=['id'=>$id];
+        $map=['name'=>'name','description'=>'description','base_price'=>'base_price','is_premium'=>'is_premium','is_published'=>'is_published','sort_order'=>'sort_order','thumbnail_path'=>'thumbnail_path','preview_path'=>'preview_path','theme_config'=>'theme_config'];
+        foreach($map as $key=>$column) {
+            if(array_key_exists($key,$input)) {
+                $fields[]=$column.'=:'.$key;
+                $params[$key]=$key==='theme_config' ? json_encode($input[$key],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR) : $input[$key];
+            }
+        }
+        if(!$fields) json_response(['data'=>['message'=>'Tidak ada perubahan.']]);
+        db()->prepare('UPDATE templates SET '.implode(',',$fields).' WHERE id=:id')->execute($params);
+        json_response(['data'=>['message'=>'Template berhasil diperbarui.']]);
+    }
+
+    if (preg_match('#^/api/v1/admin/templates/(\\d+)$#', $path, $m) && $method === 'DELETE') {
+        require_auth(['super_admin']); require_csrf();
+        db()->prepare('UPDATE templates SET is_published=0 WHERE id=:id')->execute(['id'=>(int)$m[1]]);
+        json_response(['data'=>['message'=>'Template disembunyikan dari katalog.']]);
+    }
+
     if ($path === '/api/v1/admin/overview' && $method === 'GET') {
         require_auth(['admin','super_admin']);
         $counts = db()->query("SELECT COUNT(*) total, SUM(status='published') published, SUM(status='draft') drafts FROM invitations")->fetch();
