@@ -7,9 +7,7 @@ async function request(path, options = {}) {
     if (!csrfToken) await csrf();
     headers['X-CSRF-Token'] = csrfToken;
   }
-  const response = await fetch(`${API_BASE}/api/v1${path}`, {
-    ...options, headers, credentials: 'include',
-  });
+  const response = await fetch(`${API_BASE}/api/v1${path}`, { ...options, headers, credentials: 'include' });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     if (response.status === 419) csrfToken = '';
@@ -17,10 +15,9 @@ async function request(path, options = {}) {
   }
   return payload.data;
 }
-
 export async function csrf() {
   const response = await fetch(`${API_BASE}/api/v1/csrf`, { credentials: 'include' });
-  const payload = await response.json();
+  const payload = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(payload?.error?.message || 'Gagal memulai sesi aman.');
   csrfToken = payload.data.csrf_token;
   return csrfToken;
@@ -31,6 +28,14 @@ export const api = {
   login: async (data) => { await csrf(); const result = await request('/auth/login', { method: 'POST', body: JSON.stringify(data) }); csrfToken = result.csrf_token || csrfToken; return result; },
   me: () => request('/me'),
   logout: () => request('/auth/logout', { method: 'POST' }),
+  templates: (eventType = '') => request(`/templates${eventType ? `?event_type=${encodeURIComponent(eventType)}` : ''}`),
+  publicInvitation: (slug) => request(`/invitations/${encodeURIComponent(slug)}`),
+  myInvitationBySlug: (slug) => request(`/me/invitations/slug/${encodeURIComponent(slug)}`),
+  createInvitation: (data) => request('/me/invitations', { method: 'POST', body: JSON.stringify(data) }),
+  updateMyInvitation: (id, data) => request(`/me/invitations/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
+  publishInvitation: (id) => request(`/me/invitations/${id}/publish`, { method: 'POST', body: JSON.stringify({}) }),
+  submitRsvp: (slug, data) => request(`/invitations/${encodeURIComponent(slug)}/rsvp`, { method: 'POST', body: JSON.stringify(data) }),
+  myInvitations: () => request('/me/invitations'),
   adminOverview: () => request('/admin/overview'),
   adminInvitations: () => request('/admin/invitations'),
   adminTemplates: () => request('/admin/templates'),
