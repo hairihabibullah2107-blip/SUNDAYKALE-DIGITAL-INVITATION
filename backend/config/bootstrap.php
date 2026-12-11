@@ -1,10 +1,18 @@
 <?php
 declare(strict_types=1);
 
-date_default_timezone_set(getenv('APP_TIMEZONE') ?: 'Asia/Makassar');
+$localConfig = is_file(__DIR__ . '/local.php') ? require __DIR__ . '/local.php' : [];
+if (!is_array($localConfig)) $localConfig = [];
+function setting(string $key, string $fallback = ''): string {
+    global $localConfig;
+    $value = getenv($key);
+    if ($value !== false && $value !== '') return (string)$value;
+    return (string)($localConfig[$key] ?? $fallback);
+}
+date_default_timezone_set(setting('APP_TIMEZONE', 'Asia/Makassar'));
 
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
-session_name(getenv('SESSION_NAME') ?: 'sundaykale_session');
+session_name(setting('SESSION_NAME', 'sundaykale_session'));
 session_set_cookie_params([
     'lifetime' => 0,
     'path' => '/',
@@ -19,11 +27,11 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 function db(): PDO {
     static $pdo = null;
     if ($pdo instanceof PDO) return $pdo;
-    $host = getenv('DB_HOST') ?: 'localhost';
-    $port = getenv('DB_PORT') ?: '3306';
-    $name = getenv('DB_NAME') ?: 'sundaykale_invitation';
-    $user = getenv('DB_USER') ?: '';
-    $pass = getenv('DB_PASS') ?: '';
+    $host = setting('DB_HOST', 'localhost');
+    $port = setting('DB_PORT', '3306');
+    $name = setting('DB_NAME', 'sundaykale_invitation');
+    $user = setting('DB_USER');
+    $pass = setting('DB_PASS');
     if ($user === '') throw new RuntimeException('Database credentials are not configured.');
     $dsn = "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4";
     $pdo = new PDO($dsn, $user, $pass, [
