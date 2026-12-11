@@ -15,6 +15,12 @@ try {
   await page.goto('http://127.0.0.1:4173/SUNDAYKALE-DIGITAL-INVITATION/templates', { waitUntil: 'networkidle' });
   if (!await page.locator('h1').first().isVisible()) throw new Error('Template catalog did not render.');
 
+  for (const design of ['blue-floral', 'olive-green', 'pastel-garden']) {
+    await page.goto('http://127.0.0.1:4173/SUNDAYKALE-DIGITAL-INVITATION/preview/' + design, { waitUntil: 'networkidle' });
+    if (!await page.locator('.wedding-artwork').isVisible()) throw new Error('Artwork preview failed for ' + design);
+    if (!await page.locator('.lux-cover-main h1').isVisible()) throw new Error('Invitation cover failed for ' + design);
+  }
+
   await page.goto('http://127.0.0.1:4173/SUNDAYKALE-DIGITAL-INVITATION/studio', { waitUntil: 'networkidle' });
   if (!await page.locator('h1').first().isVisible()) throw new Error('Invitation studio did not render.');
 
