@@ -149,3 +149,27 @@ main{animation:page-enter .55s cubic-bezier(.2,.7,.2,1) both}
 @keyframes open-button-away{to{opacity:.4;transform:translateY(8px) scale(.96)}}@keyframes ornament-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}@keyframes form-field-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes success-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 @media(max-width:640px){.lux-cover-opened{min-height:72svh}.lux-gallery-tile:nth-child(2),.lux-gallery-tile:nth-child(3){transform:none}}
 @media(prefers-reduced-motion:reduce){.lux-petal-field i{display:none}.lux-cover-opened,.lux-cover-opened .lux-cover-main{transition:none;transform:none}.lux-welcome .lux-ornament,.lux-closing .lux-ornament,.lux-rsvp-form label{animation:none}}
+
+/* Botanical atmosphere and moving light rays across every invitation section */
+.lux-story{position:relative}
+.lux-story>section{position:relative;isolation:isolate;overflow:hidden}
+.lux-story>section>*{position:relative;z-index:2}
+.lux-story>section:before{content:"✿";position:absolute;z-index:1;top:9%;right:5%;font-family:Georgia,serif;font-size:clamp(34px,7vw,76px);font-weight:400;color:rgba(174,132,139,.22);text-shadow:-34px 78px 0 rgba(174,132,139,.14),-8px 170px 0 rgba(174,132,139,.12),-62px 260px 0 rgba(174,132,139,.1);pointer-events:none;animation:botanical-drift 14s ease-in-out infinite}
+.lux-story>section:after{content:"";position:absolute;z-index:1;inset:-35% -70%;width:42%;height:170%;pointer-events:none;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,.48) 49%,rgba(255,255,255,.12) 55%,transparent 72%);transform:translateX(-160%) rotate(8deg);animation:light-ray-sweep 11s ease-in-out infinite}
+.lux-story>section:nth-child(2):before{animation-delay:-3s;right:auto;left:4%;content:"❀";color:rgba(173,145,117,.2)}
+.lux-story>section:nth-child(2):after{animation-delay:2s;animation-duration:13s}
+.lux-story>section:nth-child(3):before{animation-delay:-6s;content:"✾";font-size:clamp(30px,6vw,66px)}
+.lux-story>section:nth-child(3):after{animation-delay:4s;animation-duration:12s}
+.lux-story>section:nth-child(4):before{content:"❀";right:3%;top:14%;animation-delay:-4s}
+.lux-story>section:nth-child(4):after{animation-delay:1s;animation-duration:14s}
+.lux-story>section:nth-child(5):before{content:"✿";left:5%;right:auto;animation-delay:-8s}
+.lux-story>section:nth-child(5):after{animation-delay:5s;animation-duration:12s}
+.lux-story>section:nth-child(6):before{content:"❁";animation-delay:-2s}
+.lux-story>section:nth-child(6):after{animation-delay:3s}
+.lux-footer{position:relative;overflow:hidden}
+.lux-footer:after{content:"";position:absolute;top:0;bottom:0;left:-50%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-18deg);animation:light-ray-sweep 15s ease-in-out infinite 2s;pointer-events:none}
+.lux-petal-field i:nth-child(odd){width:12px;height:17px}
+@keyframes botanical-drift{0%,100%{transform:translate3d(0,0,0) rotate(-9deg) scale(.94);opacity:.58}50%{transform:translate3d(-12px,18px,0) rotate(12deg) scale(1.08);opacity:1}}
+@keyframes light-ray-sweep{0%,20%{transform:translateX(-160%) rotate(8deg);opacity:0}32%{opacity:.72}58%{transform:translateX(420%) rotate(8deg);opacity:.35}59%,100%{transform:translateX(420%) rotate(8deg);opacity:0}}
+@media(max-width:640px){.lux-story>section:before{font-size:38px;right:3%;text-shadow:-22px 70px 0 rgba(174,132,139,.12),-8px 150px 0 rgba(174,132,139,.1)}.lux-story>section:after{width:58%;opacity:.65}}
+@media(prefers-reduced-motion:reduce){.lux-story>section:before,.lux-story>section:after,.lux-footer:after{animation:none!important}}
