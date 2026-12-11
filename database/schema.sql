@@ -182,3 +182,18 @@ VALUES
  JSON_ARRAY('Template premium','Detail acara','RSVP','Ucapan tamu','Galeri foto'),TRUE,1),
 ('Signature','signature','Pengalaman undangan dengan fitur lebih lengkap',179000,NULL,
  JSON_ARRAY('Semua fitur Personal','Galeri lebih banyak','Musik latar','Manajemen tamu','QR check-in'),TRUE,2);
+
+
+-- Starter catalog. These records are editable from the administrator API.
+INSERT INTO templates (name,slug,event_type,description,base_price,is_premium,is_published,sort_order,theme_config)
+VALUES
+('The Garden Edit','the-garden-edit','wedding','Romantic editorial botanical invitation.',149000,1,1,1,JSON_OBJECT('tone','rose','layout','editorial')),
+('Modern Heirloom','modern-heirloom','wedding','Modern typography with timeless details.',179000,1,1,2,JSON_OBJECT('tone','plum','layout','modern')),
+('Sunday in Bloom','sunday-in-bloom','birthday','Expressive and joyful birthday invitation.',99000,0,1,3,JSON_OBJECT('tone','sage','layout','playful')),
+('Little Moments','little-moments','aqiqah','Warm family celebration invitation.',99000,0,1,4,JSON_OBJECT('tone','sand','layout','soft')),
+('Sunday Classic','sunday-classic','khitan','Clean and classic celebration invitation.',99000,0,1,5,JSON_OBJECT('tone','gold','layout','classic')),
+('The Celebration','the-celebration','graduation','Minimal modern graduation invitation.',99000,0,1,6,JSON_OBJECT('tone','blue','layout','minimal')),
+('Together, Always','together-always','engagement','Elegant engagement announcement.',129000,0,1,7,JSON_OBJECT('tone','rose','layout','editorial')),
+('The Gathering','the-gathering','corporate','Professional event invitation.',199000,1,1,8,JSON_OBJECT('tone','plum','layout','corporate')),
+('Family Table','family-table','family','Warm invitation for family occasions.',99000,0,1,9,JSON_OBJECT('tone','sand','layout','warm'))
+ON DUPLICATE KEY UPDATE name=VALUES(name),description=VALUES(description),base_price=VALUES(base_price),is_premium=VALUES(is_premium),is_published=VALUES(is_published),sort_order=VALUES(sort_order),theme_config=VALUES(theme_config);
