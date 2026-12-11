@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
-const SELECTORS = ['main > section','.hero-copy','.hero-visual','.template-card','.feature','.step','.price-card','.editor-panel','.preview-panel','.admin-panel','.metric-card','.admin-heading','.auth-card','.lux-cover-main','.lux-story section','.catalog-tools'].join(',');
+const SELECTORS = ['main > section','.hero-copy','.hero-visual','.template-card','.feature','.step','.price-card','.editor-panel','.preview-panel','.admin-panel','.metric-card','.admin-heading','.auth-card','.lux-cover-main','.lux-story section','.catalog-tools','.showcase-heading','.sample-card','.sample-photo-wrap','.sample-invite-preview','.showcase-foot','.lux-gallery-tile','.lux-countdown div','.lux-event-card','.lux-rsvp-form'].join(',');
 export default function ScrollMotion(){
  const location=useLocation(); const [progress,setProgress]=useState(0); const [showTop,setShowTop]=useState(false);
  useEffect(()=>{let frame=0;const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const root=document.documentElement;const max=root.scrollHeight-window.innerHeight;setProgress(max>0?Math.min(100,window.scrollY/max*100):0);setShowTop(window.scrollY>560);});};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',update);window.removeEventListener('resize',update);};},[]);
