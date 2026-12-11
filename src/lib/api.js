@@ -39,6 +39,7 @@ export const api = {
   adminOverview: () => request('/admin/overview'),
   adminInvitations: () => request('/admin/invitations'),
   adminTemplates: () => request('/admin/templates'),
+  adminInvitationRsvps: (id) => request(`/admin/invitations/${id}/rsvps`),
   updateInvitation: (id, data) => request(`/admin/invitations/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
   updateTemplate: (id, data) => request(`/admin/templates/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
 };
