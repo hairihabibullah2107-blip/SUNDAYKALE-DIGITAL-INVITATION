@@ -30,7 +30,14 @@ Jangan pernah mengunggah file local.php, password database, atau kredensial pemb
 - GET /api/v1/invitations/{slug} — undangan publik yang sudah diterbitkan.
 - POST /api/v1/invitations/{slug}/rsvp — simpan RSVP.
 - GET /api/v1/admin/overview — ringkasan khusus admin.
+- GET /api/v1/admin/invitations — daftar undangan seluruh customer untuk admin.
+- PATCH /api/v1/admin/invitations/{id} — ubah status atau detail undangan.
+- DELETE /api/v1/admin/invitations/{id} — arsipkan undangan (super admin).
+- GET /api/v1/admin/invitations/{id}/rsvps — daftar RSVP untuk satu undangan.
+- GET /api/v1/admin/templates — daftar template untuk admin.
 - POST /api/v1/admin/templates — membuat template oleh admin.
+- PATCH /api/v1/admin/templates/{id} — memperbarui template.
+- DELETE /api/v1/admin/templates/{id} — menyembunyikan template dari katalog (super admin).
 
 ## Keamanan
 
@@ -44,4 +51,4 @@ Jangan pernah mengunggah file local.php, password database, atau kredensial pemb
 
 ## Batas implementasi saat ini
 
-Backend belum dihubungkan ke frontend React. Endpoint daftar/ubah/hapus undangan admin, upload media, payment gateway, webhook, guest check-in, dan manajemen paket masih tahap berikutnya. Jangan anggap dashboard demo browser sebagai panel admin produksi.
+Frontend React belum terhubung ke API ini. Endpoint admin tambahan sudah tersedia di backend, tetapi belum diuji terhadap MySQL pada hosting. Upload media, payment gateway/webhook, guest check-in QR, rate limiting, audit log otomatis, dan automated integration tests masih belum tersedia. Jangan anggap dashboard demo browser sebagai panel admin produksi.
