@@ -128,3 +128,24 @@ main{animation:page-enter .55s cubic-bezier(.2,.7,.2,1) both}
 @media(max-width:640px){.lux-cover-photo{min-height:100svh;padding:34px 28px}.lux-cover-photo .lux-cover-frame{inset:13px}.lux-cover-photo .lux-cover-main{padding:48px 0}.lux-cover-photo .lux-cover-main h1{font-size:clamp(43px,12vw,66px)}.lux-cover-photo .lux-brandline,.lux-cover-photo .lux-cover-footer{font-size:6px;letter-spacing:.13em}.lux-cover-photo .lux-cover-footer{align-items:flex-end}.lux-cover-photo .lux-cover-footer span:last-child{text-align:right}}
 @media(prefers-reduced-motion: no-preference){.lux-cover-photo{animation:cover-photo-drift 18s ease-in-out alternate infinite}}
 @media(prefers-reduced-motion: reduce){.lux-cover-photo,.lux-cover-photo *{animation:none!important;transition:none!important}}
+
+/* SUNDAYKALE invitation motion system */
+.lux-invitation{overflow:clip}
+.lux-cover-photo{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;transition:min-height 1.15s cubic-bezier(.2,.75,.2,1),filter 1s ease}
+.lux-cover-opened{min-height:78svh;filter:saturate(.94)}
+.lux-cover-opened .lux-cover-frame{inset:34px;opacity:.62;transition:inset 1s cubic-bezier(.2,.75,.2,1),opacity .8s}
+.lux-cover-opened .lux-cover-main{transform:translateY(-12px) scale(.96);transition:transform 1s cubic-bezier(.2,.75,.2,1)}
+.lux-cover-opened .lux-open-button{animation:open-button-away .55s ease both}
+.lux-petal-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.lux-petal-field i{position:absolute;top:-8%;left:var(--x);width:10px;height:15px;border-radius:90% 0 90% 0;background:#fff8;opacity:0;animation:petal-fall var(--duration) linear var(--delay) infinite}
+.lux-petal-field i:nth-child(1){--x:9%;--duration:13s;--delay:0s}.lux-petal-field i:nth-child(2){--x:22%;--duration:17s;--delay:3s}.lux-petal-field i:nth-child(3){--x:38%;--duration:14s;--delay:1s}.lux-petal-field i:nth-child(4){--x:54%;--duration:19s;--delay:5s}.lux-petal-field i:nth-child(5){--x:68%;--duration:15s;--delay:2s}.lux-petal-field i:nth-child(6){--x:79%;--duration:18s;--delay:6s}.lux-petal-field i:nth-child(7){--x:91%;--duration:16s;--delay:4s}.lux-petal-field i:nth-child(8){--x:47%;--duration:21s;--delay:8s}
+.lux-welcome .lux-ornament,.lux-closing .lux-ornament{display:inline-block;animation:ornament-sway 6s ease-in-out infinite}
+.lux-countdown div{transition:transform .35s ease}.lux-countdown div:hover{transform:translateY(-6px)}
+.lux-gallery-tile{overflow:hidden}.lux-gallery-tile:nth-child(2){transform:translateY(24px)}.lux-gallery-tile:nth-child(3){transform:translateY(48px)}.lux-gallery-tile:hover{z-index:2}
+.lux-rsvp-form label{animation:form-field-in .65s both}.lux-rsvp-form label:nth-child(2){animation-delay:.08s}.lux-rsvp-form label:nth-child(3){animation-delay:.16s}.lux-rsvp-form label:nth-child(4){animation-delay:.24s}
+.lux-submit{position:relative;overflow:hidden}.lux-submit:after{content:"";position:absolute;inset:-40% auto -40% -35%;width:24%;transform:skewX(-20deg);background:#ffffff35;transition:left .7s}.lux-submit:hover:after{left:120%}
+.lux-success{animation:success-pop .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes petal-fall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0)}10%{opacity:.72}90%{opacity:.55}100%{opacity:0;transform:translate3d(65px,110vh,0) rotate(540deg)}}
+@keyframes open-button-away{to{opacity:.4;transform:translateY(8px) scale(.96)}}@keyframes ornament-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}@keyframes form-field-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes success-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(max-width:640px){.lux-cover-opened{min-height:72svh}.lux-gallery-tile:nth-child(2),.lux-gallery-tile:nth-child(3){transform:none}}
+@media(prefers-reduced-motion:reduce){.lux-petal-field i{display:none}.lux-cover-opened,.lux-cover-opened .lux-cover-main{transition:none;transform:none}.lux-welcome .lux-ornament,.lux-closing .lux-ornament,.lux-rsvp-form label{animation:none}}
