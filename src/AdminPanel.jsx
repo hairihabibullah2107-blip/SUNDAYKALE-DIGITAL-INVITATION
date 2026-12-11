@@ -6,12 +6,12 @@ import { api } from './lib/api.js';
 
 const money = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
 function InvitationRows({items,onStatus,onRsvps}) {
- return <div className="table-wrap"><table><thead><tr><th>ACARA / PEMILIK</th><th>JENIS</th><th>TANGGAL</th><th>RSVP</th><th>STATUS</th><th>TAUTAN</th><th>RSVP</th></tr></thead><tbody>
+ return <div className="table-wrap"><table><thead><tr><th>ACARA / PEMILIK</th><th>JENIS</th><th>TANGGAL</th><th>RSVP</th><th>STATUS</th><th>TAUTAN</th><th>AKSI</th></tr></thead><tbody>
  {items.map(x=><tr key={x.id}><td><b>{x.title}</b><small>{x.owner_name} · {x.owner_email}</small></td><td>{x.event_type}</td><td>{x.event_start_at||'—'}</td><td>{x.rsvp_count||0}</td><td><select className="status-select" value={x.status} onChange={e=>onStatus(x.id,e.target.value)}><option value="draft">Draft</option><option value="review">Review</option><option value="published">Terbit</option><option value="archived">Arsip</option></select></td><td>{x.status==='published'?<Link to={'/i/'+x.slug}>Preview ↗</Link>:'—'}</td><td><button className="quiet-button" onClick={()=>onRsvps(x.id,x.title)}>Lihat RSVP</button></td></tr>)}
  </tbody></table>{!items.length&&<p className="empty-state">Belum ada data.</p>}</div>;
 }
 export default function AdminPanel(){
- const [user,setUser]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(''),[tab,setTab]=useState('Overview'),[overview,setOverview]=useState(null),[invitations,setInvitations]=useState([]),[templates,setTemplates]=useState([]);
+ const [user,setUser]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(''),[tab,setTab]=useState('Overview'),[overview,setOverview]=useState(null),[invitations,setInvitations]=useState([]),[templates,setTemplates]=useState([]),[rsvps,setRsvps]=useState([]),[selectedInvite,setSelectedInvite]=useState(''),[rsvpLoading,setRsvpLoading]=useState(false);
  async function refresh(){
   setLoading(true);setError('');
   try {
