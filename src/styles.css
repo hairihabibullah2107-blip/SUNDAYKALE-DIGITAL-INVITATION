@@ -173,3 +173,39 @@ main{animation:page-enter .55s cubic-bezier(.2,.7,.2,1) both}
 @keyframes light-ray-sweep{0%,20%{transform:translateX(-160%) rotate(8deg);opacity:0}32%{opacity:.72}58%{transform:translateX(420%) rotate(8deg);opacity:.35}59%,100%{transform:translateX(420%) rotate(8deg);opacity:0}}
 @media(max-width:640px){.lux-story>section:before{font-size:38px;right:3%;text-shadow:-22px 70px 0 rgba(174,132,139,.12),-8px 150px 0 rgba(174,132,139,.1)}.lux-story>section:after{width:58%;opacity:.65}}
 @media(prefers-reduced-motion:reduce){.lux-story>section:before,.lux-story>section:after,.lux-footer:after{animation:none!important}}
+
+
+/* Cinematic wedding-film template: layered florals and moving golden light */
+.lux-cinematic{background:#f5eee8;color:#392d30}
+.lux-cinematic .lux-cover-photo{min-height:100svh;min-height:100dvh;background-position:center 42%;background-attachment:scroll}
+.lux-cinematic .lux-cover-photo:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 25%,rgba(18,12,17,.34) 100%),linear-gradient(0deg,rgba(18,12,17,.28),transparent 34%,rgba(18,12,17,.12))}
+.lux-cinematic .lux-cover-main,.lux-cinematic .lux-brandline,.lux-cinematic .lux-cover-footer{z-index:3}
+.lux-cinematic-rays{position:absolute;inset:-20%;z-index:2;pointer-events:none;background:linear-gradient(112deg,transparent 35%,rgba(255,245,218,.02) 43%,rgba(255,248,226,.2) 49%,rgba(255,245,218,.06) 53%,transparent 61%);transform:translateX(-65%) skewX(-8deg);animation:cinema-ray 12s ease-in-out infinite}
+.lux-cinematic .lux-petal-field{z-index:2}
+.lux-cinematic .lux-petal-field i{background:linear-gradient(135deg,#fff9f4,#d9aeb1);box-shadow:0 2px 8px #38202b20}
+.lux-cinematic .lux-story>section{min-height:440px;padding-top:clamp(86px,12vw,150px);padding-bottom:clamp(86px,12vw,150px)}
+.lux-cinematic .lux-story>section:nth-child(odd){background-image:linear-gradient(135deg,#fbf7f1,#f1e7e0)}
+.lux-cinematic .lux-story>section:nth-child(even){background-image:linear-gradient(135deg,#eee3dc,#faf5ef)}
+.lux-botanical-scene{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.7}
+.lux-botanical-scene i{position:absolute;display:block;width:clamp(34px,5vw,66px);height:clamp(34px,5vw,66px);border-radius:50%;background:radial-gradient(ellipse at 50% 8%,#fff9 0 13%,transparent 14%),radial-gradient(ellipse at 50% 92%,#b77f87aa 0 14%,transparent 15%),radial-gradient(ellipse at 8% 50%,#d9aeb4 0 14%,transparent 15%),radial-gradient(ellipse at 92% 50%,#d9aeb4 0 14%,transparent 15%),radial-gradient(ellipse at 22% 22%,#e9c9c7 0 17%,transparent 18%),radial-gradient(ellipse at 78% 22%,#e9c9c7 0 17%,transparent 18%),radial-gradient(circle at center,#b98b72 0 8%,transparent 9%);filter:drop-shadow(0 8px 10px #68464b18);animation:flower-float 9s ease-in-out infinite}
+.lux-botanical-scene i:nth-child(1){top:9%;left:8%;transform:scale(.72);animation-delay:-2s}
+.lux-botanical-scene i:nth-child(2){top:28%;right:8%;transform:scale(1.1);animation-delay:-5s}
+.lux-botanical-scene i:nth-child(3){bottom:12%;left:17%;transform:scale(.58);animation-delay:-1s}
+.lux-botanical-scene i:nth-child(4){bottom:24%;right:19%;transform:scale(.82);animation-delay:-7s}
+.lux-botanical-scene i:nth-child(5){top:54%;left:3%;transform:scale(.42);animation-delay:-4s}
+.lux-botanical-scene i:nth-child(6){top:7%;right:28%;transform:scale(.48);animation-delay:-6s}
+.botanical-champagne i{filter:sepia(.3) saturate(.72) drop-shadow(0 8px 10px #68464b18)}
+.botanical-ivory i{filter:grayscale(.12) brightness(1.12) drop-shadow(0 8px 10px #68464b18)}
+.botanical-sage i{filter:hue-rotate(35deg) saturate(.7) drop-shadow(0 8px 10px #68464b18)}
+.lux-cinematic .lux-story>section>*:not(.lux-botanical-scene){z-index:2;position:relative}
+.lux-cinematic .lux-story>section:before{content:"";width:1px;height:100%;top:0;left:50%;right:auto;background:linear-gradient(transparent,#b88f8050,transparent);text-shadow:none;opacity:.35}
+.lux-cinematic .lux-story>section:after{z-index:1;background:linear-gradient(110deg,transparent 35%,#fff0 43%,#fff9 50%,#f8e7d955 53%,transparent 62%);width:65%;animation:cinema-ray 14s ease-in-out infinite}
+.lux-cinematic .lux-gallery-tile{box-shadow:0 24px 60px #38252a24}
+.lux-cinematic .lux-gallery-tile img{filter:saturate(.86) contrast(1.03)}
+.lux-cinematic .lux-closing{background:linear-gradient(135deg,#392b32,#6e5056)!important;color:#fff}
+.lux-cinematic .lux-closing h2,.lux-cinematic .lux-closing p,.lux-cinematic .lux-closing .lux-signature{color:#fff}
+.lux-cinematic .lux-footer{background:#2a2025;color:#e8dcd5}
+@keyframes flower-float{0%,100%{translate:0 0;rotate:-8deg}50%{translate:10px -18px;rotate:10deg}}
+@keyframes cinema-ray{0%,18%{translate:-65% 0;opacity:0}32%{opacity:.8}65%{translate:70% 0;opacity:.35}66%,100%{translate:70% 0;opacity:0}}
+@media(max-width:640px){.lux-cinematic .lux-story>section{min-height:380px;padding-top:82px;padding-bottom:82px}.lux-botanical-scene i{width:38px;height:38px}.lux-botanical-scene i:nth-child(2){right:3%}.lux-botanical-scene i:nth-child(4){right:8%}.lux-cinematic .lux-cover-photo{background-position:55% center}}
+@media(prefers-reduced-motion:reduce){.lux-cinematic-rays,.lux-botanical-scene i{animation:none!important}.lux-cinematic .lux-story>section:after{animation:none!important}}
