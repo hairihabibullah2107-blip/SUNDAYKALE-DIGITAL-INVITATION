@@ -12,6 +12,9 @@ const initialInvites = [
  {id:'SK-2403',slug:'aqiqah-rayyan',title:'Aqiqah Rayyan',type:'Aqiqah',date:'02 Agustus 2027',template:'Little Moments',status:'Review',guests:92,confirmed:41,color:'sand'}
 ];
 const templates = [
+ {id:'blue-floral',name:'Blue Floral Muslim',kind:'Pernikahan',price:'Mulai Rp179.000',tone:'blue',desc:'Watercolor biru, ilustrasi pasangan, bunga biru, dan bingkai lengkung.'},
+ {id:'olive-green',name:'Olive Green Minimalist',kind:'Pernikahan',price:'Mulai Rp179.000',tone:'sage',desc:'Marmer putih, sapuan hijau zaitun, aksen emas, dan foto editorial.'},
+ {id:'pastel-garden',name:'Pastel Garden Wedding',kind:'Pernikahan',price:'Mulai Rp199.000',tone:'rose',desc:'Gerbang taman romantis, altar, bunga pastel, dan dedaunan.'},
  {id:'garden',name:'The Garden Edit',kind:'Pernikahan',price:'Mulai Rp149.000',tone:'rose',desc:'Romantis, editorial, dan penuh detail botani.'},
  {id:'bloom',name:'Sunday in Bloom',kind:'Ulang Tahun',price:'Mulai Rp99.000',tone:'sage',desc:'Ceria, lembut, dan ekspresif untuk hari spesial.'},
  {id:'modern',name:'Modern Heirloom',kind:'Pernikahan',price:'Mulai Rp179.000',tone:'plum',desc:'Tipografi tegas dengan sentuhan klasik.'},
@@ -40,6 +43,8 @@ function Studio(){
  const defaultForm={type:'Pernikahan',title:'Nadia & Arkan',date:'2027-07-18',time:'10:00',venue:'The Garden House, Lombok',host:'Keluarga besar kedua mempelai',message:'Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir dan menjadi bagian dari hari istimewa kami.'};
  const [form,setForm]=useState(()=>{try{return JSON.parse(localStorage.getItem('sk-pending-studio-form'))?.form||defaultForm;}catch{return defaultForm;}});
  const [tone,setTone]=useState(()=>{try{return JSON.parse(localStorage.getItem('sk-pending-studio-form'))?.tone||'rose';}catch{return 'rose';}});
+ const [selectedDesign,setSelectedDesign]=useState(()=>{try{return JSON.parse(localStorage.getItem('sk-pending-studio-form'))?.selectedDesign||'pastel-garden';}catch{return 'pastel-garden';}});
+ const activeDesign=templates.find(t=>t.id===selectedDesign)||templates.find(t=>t.id==='pastel-garden');
  const [busy,setBusy]=useState(false),[error,setError]=useState('');
  useEffect(()=>{localStorage.removeItem('sk-pending-studio-form');},[]);
  const nav=useNavigate();const set=(k,v)=>setForm(p=>({...p,[k]:v}));
@@ -53,18 +58,18 @@ function Studio(){
    const result=await api.createInvitation({
     title:form.title.trim(),slug,event_type:eventTypes[form.type]||'other',
     event_start_at:form.date?form.date+' '+(form.time||'00:00')+':00':null,
-    venue_name:form.venue,content:{host:form.host,message:form.message,time:form.time,color:tone,template:'The Garden Edit',event_type_label:form.type}
+    venue_name:form.venue,content:{host:form.host,message:form.message,time:form.time,color:tone,template:activeDesign.name,design_id:selectedDesign,event_type_label:form.type}
    });
    nav('/i/'+result.slug);
   }catch(err){
    if(/login|masuk|sesi/i.test(err.message)||/401/.test(err.message)){
-    localStorage.setItem('sk-pending-studio-form',JSON.stringify({form,tone}));
+    localStorage.setItem('sk-pending-studio-form',JSON.stringify({form,tone,selectedDesign}));
     nav('/login');
    }else setError(err.message||'Undangan belum berhasil disimpan.');
   }finally{setBusy(false);}
  }
  return <><Header/><main className="studio-page"><div className="container"><div className="studio-heading"><div><p className="eyebrow">SUNDAYKALE CREATOR STUDIO</p><h1>Make it <em>yours.</em></h1><p>Isi detail dasar dan lihat konsep undanganmu.</p></div><span className="draft-pill"><span/> Penyimpanan akun</span></div>
- <div className="studio-layout"><form className="editor-panel" onSubmit={save}><div className="editor-top"><span>01 — DETAIL UNDANGAN</span><span>LANGKAH 1 / 3</span></div>
+ <section className="design-picker"><div className="design-picker-heading"><p className="eyebrow">01 / CHOOSE YOUR VISUAL STORY</p><h2>Pilih <em>konsep undangan.</em></h2><p>Tiga desain wedding dari referensi video yang dapat dipersonalisasi.</p></div><div className="design-picker-grid">{templates.slice(0,3).map(t=><button type="button" key={t.id} onClick={()=>{setSelectedDesign(t.id);setTone(t.tone);}} className={`design-option design-${t.id} ${selectedDesign===t.id?'selected':''}`}><span className="design-option-art"><i/><i/><i/><b>{t.id==='blue-floral'?'✿':t.id==='olive-green'?'❧':'❀'}</b></span><span className="design-option-copy"><strong>{t.name}</strong><small>{t.desc}</small><em>{selectedDesign===t.id?'DIPILIH':'PILIH DESAIN'}</em></span></button>)}</div></section><div className="studio-layout"><form className="editor-panel" onSubmit={save}><div className="editor-top"><span>02 — DETAIL UNDANGAN</span><span>LANGKAH 2 / 3</span></div>
  <label className="field-label">Jenis perayaan<select value={form.type} onChange={e=>set('type',e.target.value)}>{Object.keys(eventTypes).map(x=><option key={x}>{x}</option>)}</select></label>
  <label className="field-label">Nama / judul acara<input required maxLength="180" value={form.title} onChange={e=>set('title',e.target.value)}/></label>
  <div className="field-row"><label className="field-label">Tanggal acara<input type="date" required value={form.date} onChange={e=>set('date',e.target.value)}/></label><label className="field-label">Waktu<input type="time" value={form.time} onChange={e=>set('time',e.target.value)}/></label></div>
@@ -76,7 +81,7 @@ function Studio(){
  <button className="button button-dark button-full" type="submit" disabled={busy}>{busy?'Menyimpan ke akun...':'Simpan draft & lihat undangan'} <ArrowRight size={16}/></button>
  <p className="form-note"><ShieldCheck size={14}/> Draft disimpan ke database akun setelah login. Tamu hanya dapat membuka undangan setelah diterbitkan.</p>
  </form>
- <div className="preview-panel"><div className="preview-top"><span><Eye size={15}/> LIVE PREVIEW</span><span>MOBILE VIEW · 390 PX</span></div><div className="phone-frame"><div className="phone-screen"><div className="phone-topline">SUNDAYKALE INVITATION</div><Art tone={tone} large/><div className="phone-invite-copy"><span>YOU ARE INVITED TO</span><h2>{form.title||'Your beautiful day'}</h2><i>{form.date?new Date(form.date+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'Date to be announced'}</i><p>{form.message}</p><div className="phone-details"><span><Clock3 size={14}/>{form.time} WITA</span><span><MapPin size={14}/>{form.venue||'Lokasi acara'}</span></div><div className="phone-rsvp">KONFIRMASI KEHADIRAN</div></div></div></div><p className="preview-caption">Pratinjau konsep · detail dapat disunting kembali melalui akun.</p></div></div></div></main><Footer/></>;
+ <div className={`preview-panel preview-${selectedDesign}`}><div className="preview-top"><span><Eye size={15}/> LIVE PREVIEW</span><span>MOBILE VIEW · 390 PX</span></div><div className="phone-frame"><div className="phone-screen"><div className="phone-topline">SUNDAYKALE INVITATION · {activeDesign.name}</div><div className="phone-design-art"><span>{selectedDesign==='blue-floral'?'✿':selectedDesign==='olive-green'?'❧':'❀'}</span><small>TOGETHER WITH OUR FAMILIES</small></div><div className="phone-invite-copy"><span>YOU ARE INVITED TO</span><h2>{form.title||'Your beautiful day'}</h2><i>{form.date?new Date(form.date+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'Date to be announced'}</i><p>{form.message}</p><div className="phone-details"><span><Clock3 size={14}/>{form.time} WITA</span><span><MapPin size={14}/>{form.venue||'Lokasi acara'}</span></div><div className="phone-rsvp">KONFIRMASI KEHADIRAN</div></div></div></div><p className="preview-caption">Pratinjau konsep · detail dapat disunting kembali melalui akun.</p></div></div></div></main><Footer/></>;
 }
 function BotanicalScene({variant='rose'}){return <div className={`lux-botanical-scene botanical-${variant}`} aria-hidden="true"><i/><i/><i/><i/><i/><i/></div>}
 function Invitation(){
@@ -84,7 +89,7 @@ function Invitation(){
  const [items]=useInvites();
  const [remoteInvite,setRemoteInvite]=useState(null);
  const [remoteLoaded,setRemoteLoaded]=useState(false);
- useEffect(()=>{let active=true;setRemoteInvite(null);setRemoteLoaded(false);api.publicInvitation(slug).catch(()=>api.myInvitationBySlug(slug)).then(data=>{if(active)setRemoteInvite({...data,type:data.content?.event_type_label||data.event_type,host:data.content?.host,time:data.content?.time,color:data.content?.color||'rose'});}).catch(()=>{}).finally(()=>{if(active)setRemoteLoaded(true);});return()=>{active=false};},[slug]);
+ useEffect(()=>{let active=true;setRemoteInvite(null);setRemoteLoaded(false);api.publicInvitation(slug).catch(()=>api.myInvitationBySlug(slug)).then(data=>{if(active)setRemoteInvite({...data,type:data.content?.event_type_label||data.event_type,host:data.content?.host,time:data.content?.time,color:data.content?.color||'rose',design_id:data.content?.design_id||'pastel-garden'});}).catch(()=>{}).finally(()=>{if(active)setRemoteLoaded(true);});return()=>{active=false};},[slug]);
  const invite=remoteInvite||items.find(x=>x.slug===slug)||initialInvites.find(x=>x.slug===slug);
  const [opened,setOpened]=useState(false);
  const [name,setName]=useState('');
@@ -95,6 +100,7 @@ function Invitation(){
  const [rsvpError,setRsvpError]=useState('');
  const [copied,setCopied]=useState(false);
  const tone=invite?.color||'rose';
+ const designId=invite?.design_id||'pastel-garden';
  const rawDate=invite?.event_start_at||invite?.date||'';
  const eventDate=rawDate.match(/^\\d{4}-\\d{2}-\\d{2}/)?new Date(rawDate.slice(0,10)+'T12:00:00'):new Date(rawDate);
  const validDate=invite&&Number.isFinite(eventDate.getTime());
@@ -126,7 +132,7 @@ function Invitation(){
  async function copyLink(){try{await navigator.clipboard.writeText(window.location.href);setCopied(true);}catch{setCopied(false);}}
  const eventKind=invite.type||invite.event_type||'Perayaan';
  const coverImage=/(ulang|birthday)/i.test(eventKind)?'https://images.unsplash.com/photo-1768767289640-6a79085a9895?auto=format&fit=crop&w=1600&q=90':/aqiqah/i.test(eventKind)?'https://images.unsplash.com/photo-1765956807683-ad558e88f23d?auto=format&fit=crop&w=1600&q=90':'https://images.unsplash.com/photo-1744804298093-07e5cb188a5f?auto=format&fit=crop&w=1600&q=90';
- return <main className={`lux-invitation lux-cinematic lux-watercolor tone-${tone} ${opened ? "invitation-opened" : ""}`}>
+ return <main className={`lux-invitation lux-cinematic lux-watercolor lux-theme-${designId} tone-${tone} ${opened ? "invitation-opened" : ""}`}>
   <div className={`lux-cover lux-cover-photo ${opened ? "lux-cover-opened" : ""}`} style={{'--cover-image':`url("${coverImage}")`}}>
    <div className="lux-cover-photo-shade"/><div className="lux-cinematic-rays" aria-hidden="true"/><div className="lux-petal-field" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
    <div className="lux-cover-frame"/><div className="watercolor-venue" aria-hidden="true">
