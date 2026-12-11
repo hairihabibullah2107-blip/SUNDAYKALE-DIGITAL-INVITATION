@@ -341,3 +341,76 @@ main{animation:page-enter .55s cubic-bezier(.2,.7,.2,1) both}
 .lux-theme-pastel-garden .lux-story>section:nth-child(odd){background-image:radial-gradient(ellipse at 8% 10%,#f5e5e4,transparent 38%),linear-gradient(180deg,#fff,#fcf9f6)!important}
 .lux-theme-pastel-garden .lux-story>section:nth-child(even){background-image:radial-gradient(ellipse at 90% 85%,#e8eee1,transparent 36%),linear-gradient(180deg,#fafbf7,#fff)!important}
 @media(max-width:760px){.design-picker{padding:18px}.design-picker-grid{grid-template-columns:1fr;gap:10px}.design-option{display:grid;grid-template-columns:112px 1fr}.design-option-art{height:132px}.design-option-copy{padding:11px}.design-option-copy small{min-height:0}.phone-design-art{height:150px}}
+
+
+/* Full reference-led invitation compositions */
+.wedding-artwork{display:block;width:100%;height:100%;overflow:visible}
+.lux-watercolor .watercolor-venue{position:relative;width:min(100%,650px);height:clamp(220px,38vh,360px);margin:28px auto 0;z-index:1;opacity:0;transform:translateY(16px) scale(.97);animation:wc-venue-enter 1.8s .18s cubic-bezier(.2,.7,.2,1) forwards}
+.lux-watercolor .watercolor-venue svg{width:100%;height:100%;filter:drop-shadow(0 12px 18px #536a5c12)}
+.lux-watercolor .lux-cover-photo{background-image:none!important;background-color:#fbfaf8!important;color:var(--wc-ink,#4d5b50)}
+.lux-watercolor .lux-cover-photo-shade,.lux-watercolor .lux-cinematic-rays,.lux-watercolor .lux-petal-field{display:none!important}
+.lux-watercolor .lux-cover-frame{position:absolute;inset:22px;border:1px solid color-mix(in srgb,var(--wc-ink,#75856d) 48%,transparent);pointer-events:none;z-index:3}
+.lux-watercolor .lux-cover-frame:before,.lux-watercolor .lux-cover-frame:after{content:"";position:absolute;width:48px;height:48px;border-color:var(--wc-accent,#b89b78);border-style:solid;opacity:.7}
+.lux-watercolor .lux-cover-frame:before{top:8px;left:8px;border-width:1px 0 0 1px}
+.lux-watercolor .lux-cover-frame:after{right:8px;bottom:8px;border-width:0 1px 1px 0}
+.lux-watercolor .lux-brandline{color:var(--wc-ink,#4d5b50);letter-spacing:.2em}
+.lux-watercolor .lux-cover-main{position:relative;z-index:4;margin-top:-6px}
+.lux-watercolor .lux-cover-main h1{font-family:'Allura','Cormorant Garamond','Segoe Script',cursive;font-size:clamp(48px,8vw,82px);font-weight:400;line-height:1.05;color:var(--wc-ink,#4d5b50);text-shadow:none}
+.lux-watercolor .lux-cover-intro,.lux-watercolor .lux-kicker{color:var(--wc-accent,#8b8b70);letter-spacing:.2em}
+.lux-watercolor .lux-monogram{color:var(--wc-accent,#b69a78);font-size:25px;margin:10px 0}
+.lux-watercolor .lux-date{color:var(--wc-ink,#4d5b50);letter-spacing:.17em}
+.lux-watercolor .lux-open-button{border:1px solid var(--wc-accent,#a9997b);color:var(--wc-ink,#4d5b50);background:#ffffff9c;backdrop-filter:blur(5px)}
+.lux-watercolor .lux-cover-footer{color:var(--wc-ink,#687466);border-top:1px solid color-mix(in srgb,var(--wc-ink,#687466) 20%,transparent)}
+.invitation-ornaments{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.invitation-ornaments span{position:absolute;color:var(--wc-accent);font-size:clamp(34px,5vw,66px);opacity:.55;filter:drop-shadow(0 5px 8px #6a6a5a18);animation:ornament-drift 9s ease-in-out infinite}
+.invitation-ornaments span:nth-child(1){left:5%;top:22%;animation-delay:-2s}
+.invitation-ornaments span:nth-child(2){right:5%;top:34%;font-size:48px;animation-delay:-5s}
+.invitation-ornaments span:nth-child(3){left:12%;bottom:15%;font-size:36px;animation-delay:-7s}
+.invitation-ornaments i{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 16px 5px #fff;opacity:.7;animation:soft-glint 5s ease-in-out infinite}
+.invitation-ornaments i:nth-of-type(1){left:23%;top:26%}.invitation-ornaments i:nth-of-type(2){right:24%;top:18%;animation-delay:-2s}.invitation-ornaments i:nth-of-type(3){right:18%;bottom:23%;animation-delay:-3.5s}
+@keyframes ornament-drift{0%,100%{transform:translate3d(0,0,0) rotate(-8deg)}50%{transform:translate3d(8px,-13px,0) rotate(7deg)}}
+@keyframes soft-glint{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.85;transform:scale(1.3)}}
+.lux-watercolor .lux-story>section{position:relative;isolation:isolate}
+.lux-watercolor .lux-story>section:before{content:"";position:absolute;inset:20px;border:1px solid color-mix(in srgb,var(--wc-accent) 24%,transparent);pointer-events:none;z-index:0}
+.lux-watercolor .lux-story>section>*{position:relative;z-index:1}
+.lux-watercolor .lux-story h2{font-family:'Cormorant Garamond','Playfair Display',serif;font-weight:500;letter-spacing:-.02em}
+.lux-watercolor .lux-event-card,.lux-watercolor .lux-rsvp-form{border:1px solid color-mix(in srgb,var(--wc-accent) 38%,transparent);box-shadow:0 20px 55px #5d5a4b0d;background:#ffffffc9}
+.lux-watercolor .lux-gallery-tile{border:7px solid #fff;box-shadow:0 15px 40px #62594b1c}
+.lux-watercolor .lux-submit{background:var(--wc-ink);border-radius:0}
+.lux-watercolor .lux-closing{background:linear-gradient(145deg,#f5f5f0,#e8eee7)!important;color:var(--wc-ink)!important}
+.lux-watercolor .lux-closing h2,.lux-watercolor .lux-closing p,.lux-watercolor .lux-closing .lux-signature{color:var(--wc-ink)!important}
+.lux-watercolor .lux-footer{background:#f1f3ef;color:#657267}
+.lux-theme-blue-floral{--wc-ink:#304d6c;--wc-accent:#7799b8;--wc-wash:#dce9f2}
+.lux-theme-blue-floral .lux-cover-photo{background-color:#f7fafc!important;background-image:radial-gradient(ellipse at 0% 12%,#c7d9e8b5 0 2%,transparent 29%),radial-gradient(ellipse at 100% 18%,#c3d8e9a8 0 2%,transparent 30%),radial-gradient(ellipse at 8% 95%,#cbdce9a8 0 2%,transparent 25%),linear-gradient(135deg,#fbfdff,#edf4f8 55%,#fff)!important}
+.lux-theme-blue-floral .lux-cover-frame{border-color:#8caac4}
+.lux-theme-blue-floral .lux-cover-main h1{font-family:'Allura','Segoe Script',cursive;color:#304d6c}
+.lux-theme-blue-floral .lux-story>section:nth-child(odd){background:radial-gradient(ellipse at 8% 10%,#e1edf5,transparent 45%),#fbfdfe!important}
+.lux-theme-blue-floral .lux-story>section:nth-child(even){background:radial-gradient(ellipse at 92% 90%,#dbe8f2,transparent 42%),#f6f9fb!important}
+.lux-theme-blue-floral .lux-theme-accent,.lux-theme-blue-floral .lux-ornament{color:#6f91b2}
+.lux-theme-olive-green{--wc-ink:#4f5c43;--wc-accent:#a58d57;--wc-wash:#e2e8dc}
+.lux-theme-olive-green .lux-cover-photo{background-color:#fbfbf7!important;background-image:radial-gradient(ellipse at 0% 0%,#dbe4d3c9 0 2%,transparent 29%),radial-gradient(ellipse at 100% 100%,#e0e7d8c9 0 2%,transparent 30%),linear-gradient(145deg,#fff,#f6f7f0 55%,#fff)!important}
+.lux-theme-olive-green .lux-cover-frame{border-color:#a9a17d}
+.lux-theme-olive-green .lux-cover-main h1{font-family:'Allura','Segoe Script',cursive;color:#4f5c43}
+.lux-theme-olive-green .lux-story>section:nth-child(odd){background:radial-gradient(ellipse at 8% 10%,#e7ecdf,transparent 45%),#fcfcf8!important}
+.lux-theme-olive-green .lux-story>section:nth-child(even){background:radial-gradient(ellipse at 92% 90%,#e9eadf,transparent 42%),#f8f8f2!important}
+.lux-theme-olive-green .lux-submit{background:#566348}
+.lux-theme-pastel-garden{--wc-ink:#68745b;--wc-accent:#c49a9d;--wc-wash:#f2e0e1}
+.lux-theme-pastel-garden .lux-cover-photo{background-color:#fffdfb!important;background-image:radial-gradient(ellipse at 5% 5%,#f2dfe1d9 0 2%,transparent 29%),radial-gradient(ellipse at 95% 14%,#e6ecdfd9 0 2%,transparent 30%),radial-gradient(ellipse at 5% 95%,#f3e5dfc9 0 2%,transparent 27%),linear-gradient(135deg,#fff,#fbf8f5 55%,#fff)!important}
+.lux-theme-pastel-garden .lux-cover-frame{border-color:#d1b9aa}
+.lux-theme-pastel-garden .lux-cover-main h1{color:#68745b}
+.lux-theme-pastel-garden .lux-story>section:nth-child(odd){background:radial-gradient(ellipse at 8% 10%,#f6e7e6,transparent 45%),#fffdfb!important}
+.lux-theme-pastel-garden .lux-story>section:nth-child(even){background:radial-gradient(ellipse at 92% 90%,#eaf0e4,transparent 42%),#fbfcf8!important}
+.phone-design-art{height:210px!important;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 12px 12px;box-sizing:border-box}
+.phone-design-art .wedding-artwork{position:absolute;inset:0;width:100%;height:100%;opacity:.94}
+.phone-design-art small{position:relative;z-index:2;padding:5px 8px;background:#ffffffb8;color:#52614f;letter-spacing:.16em}
+.phone-art-blue-floral{background:#eaf2f8!important;color:#304d6c!important}
+.phone-art-olive-green{background:#f2f3e9!important;color:#4f5c43!important}
+.phone-art-pastel-garden{background:#fff4f1!important;color:#8c6970!important}
+.design-option-art{isolation:isolate}
+.design-option-art b{font-size:0!important}
+.design-option-art b:before{content:"";display:block;width:90px;height:105px;border:2px solid currentColor;border-radius:55% 55% 4px 4px;opacity:.65}
+.design-blue-floral .design-option-art b:before{border-radius:50% 50% 0 0;box-shadow:inset 0 0 0 9px #ffffff66}
+.design-olive-green .design-option-art b:before{border:0;border-left:2px solid currentColor;border-radius:0;transform:rotate(18deg);box-shadow:20px 0 0 -9px currentColor,-20px 0 0 -9px currentColor}
+.design-pastel-garden .design-option-art b:before{border-radius:55% 55% 0 0;border-color:#b7a08d}
+@media(max-width:640px){.lux-watercolor .watercolor-venue{height:230px;margin-top:26px}.lux-watercolor .lux-cover-photo{padding:14px 18px 28px}.lux-watercolor .lux-cover-main h1{font-size:54px}.lux-watercolor .lux-cover-frame{inset:12px}.invitation-ornaments span{font-size:32px}.phone-design-art{height:180px!important}}
+@media(prefers-reduced-motion:reduce){.invitation-ornaments span,.invitation-ornaments i{animation:none!important}.lux-watercolor .watercolor-venue{animation:none;opacity:1;transform:none}}
