@@ -78,13 +78,17 @@ function Studio(){
 function Invitation(){
  const {slug}=useParams();
  const [items]=useInvites();
- const invite=items.find(x=>x.slug===slug)||initialInvites.find(x=>x.slug===slug);
+ const [remoteInvite,setRemoteInvite]=useState(null);
+ const [remoteLoaded,setRemoteLoaded]=useState(false);
+ useEffect(()=>{let active=true;setRemoteInvite(null);setRemoteLoaded(false);api.publicInvitation(slug).catch(()=>api.myInvitationBySlug(slug)).then(data=>{if(active)setRemoteInvite({...data,type:data.content?.event_type_label||data.event_type,host:data.content?.host,time:data.content?.time,color:data.content?.color||'rose'});}).catch(()=>{}).finally(()=>{if(active)setRemoteLoaded(true);});return()=>{active=false};},[slug]);
+ const invite=remoteInvite||items.find(x=>x.slug===slug)||initialInvites.find(x=>x.slug===slug);
  const [opened,setOpened]=useState(false);
  const [name,setName]=useState('');
  const [attendance,setAttendance]=useState('Hadir');
  const [guestCount,setGuestCount]=useState('1');
  const [wish,setWish]=useState('');
  const [sent,setSent]=useState(false);
+ const [rsvpError,setRsvpError]=useState('');
  const [copied,setCopied]=useState(false);
  const tone=invite?.color||'rose';
  const rawDate=invite?.event_start_at||invite?.date||'';
@@ -100,12 +104,20 @@ function Invitation(){
    const tick=()=>{const diff=Math.max(0,eventDate.getTime()-Date.now());setCountdown({days:Math.floor(diff/86400000),hours:Math.floor(diff%86400000/3600000),minutes:Math.floor(diff%3600000/60000),seconds:Math.floor(diff%60000/1000)});};
    tick();const timer=setInterval(tick,1000);return()=>clearInterval(timer);
  },[invite?.slug,rawDate]);
+ if(!invite&&!remoteLoaded)return <div className="not-found"><h1>Memuat undangan...</h1></div>;
  if(!invite)return <div className="not-found"><h1>Undangan tidak ditemukan.</h1><Link to="/">Kembali ke SUNDAYKALE</Link></div>;
- function rsvp(e){
-   e.preventDefault();
-   const old=JSON.parse(localStorage.getItem('sk-rsvp')||'[]');
-   localStorage.setItem('sk-rsvp',JSON.stringify([{slug,name,attendance,guestCount:Number(guestCount),wish,at:new Date().toISOString()},...old]));
-   setSent(true);
+ async function rsvp(e){
+   e.preventDefault();setRsvpError('');
+   try{
+    if(remoteInvite){
+     const values={'Hadir':'attending','Belum dapat hadir':'not_attending'};
+     await api.submitRsvp(slug,{guest_name:name,attendance:values[attendance]||'undecided',guest_count:Number(guestCount),message:wish});
+    }else{
+     const old=JSON.parse(localStorage.getItem('sk-rsvp')||'[]');
+     localStorage.setItem('sk-rsvp',JSON.stringify([{slug,name,attendance,guestCount:Number(guestCount),wish,at:new Date().toISOString()},...old]));
+    }
+    setSent(true);
+   }catch(err){setRsvpError(err.message||'Konfirmasi belum berhasil dikirim.');}
  }
  async function copyLink(){try{await navigator.clipboard.writeText(window.location.href);setCopied(true);}catch{setCopied(false);}}
  const eventKind=invite.type||invite.event_type||'Perayaan';
@@ -143,7 +155,7 @@ function Invitation(){
     <div className="lux-event-card"><div className="lux-event-index">01 / THE EVENT</div><h3>{invite.title}</h3><div className="lux-event-detail"><CalendarDays/><span>{dateLabel}</span></div><div className="lux-event-detail"><Clock3/><span>{invite.time||'Waktu acara menyusul'}</span></div><div className="lux-event-detail"><MapPin/><span>{venue}</span></div>{mapUrl&&<a className="lux-map-link" href={mapUrl} target="_blank" rel="noreferrer">DIRECTIONS & LOCATION <ArrowUpRight size={14}/></a>}</div>
    </section>
    <section className="lux-gallery-section"><span className="lux-kicker">THE MOMENTS</span><h2>Little pieces of our story</h2><div className="lux-gallery"><div className="lux-gallery-tile tile-one"><img src="https://images.unsplash.com/photo-1744804298093-07e5cb188a5f?auto=format&fit=crop&w=1000&q=85" alt="Momen pasangan pengantin" loading="lazy"/><span>01</span><b>A moment<br/>to cherish</b></div><div className="lux-gallery-tile tile-two"><img src="https://images.unsplash.com/photo-1768767289640-6a79085a9895?auto=format&fit=crop&w=700&q=85" alt="Momen perayaan keluarga" loading="lazy"/><span>02</span><b>Made of<br/>memories</b></div><div className="lux-gallery-tile tile-three"><img src="https://images.unsplash.com/photo-1765956807683-ad558e88f23d?auto=format&fit=crop&w=700&q=85" alt="Keluarga bersama bayi" loading="lazy"/><span>03</span><b>With all<br/>our hearts</b></div></div><p className="lux-gallery-note">Foto di atas merupakan foto contoh. Galeri personal mengikuti foto yang disediakan pemilik acara.</p></section>
-   <section className="lux-rsvp-section"><span className="lux-kicker">KINDLY RESPOND</span><h2>Will you join us?</h2><p>Mohon konfirmasi kehadiran Anda melalui formulir berikut.</p>{sent?<div className="lux-success"><Check/>Terima kasih, konfirmasi Anda telah diterima.</div>:<form className="lux-rsvp-form" onSubmit={rsvp}><label>Nama lengkap<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Tuliskan nama Anda"/></label><label>Konfirmasi kehadiran<select value={attendance} onChange={e=>setAttendance(e.target.value)}><option>Hadir</option><option>Belum dapat hadir</option></select></label><label>Jumlah tamu<select value={guestCount} onChange={e=>setGuestCount(e.target.value)}><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option></select></label><label>Ucapan & doa<textarea rows="3" value={wish} onChange={e=>setWish(e.target.value)} placeholder="Tulis pesan terbaik Anda..."/></label><button className="lux-submit">KIRIM KONFIRMASI <ArrowRight size={15}/></button></form>}</section>
+   <section className="lux-rsvp-section"><span className="lux-kicker">KINDLY RESPOND</span><h2>Will you join us?</h2><p>Mohon konfirmasi kehadiran Anda melalui formulir berikut.</p>{rsvpError&&<p className="auth-message" role="alert">{rsvpError}</p>}{sent?<div className="lux-success"><Check/>Terima kasih, konfirmasi Anda telah diterima.</div>:<form className="lux-rsvp-form" onSubmit={rsvp}><label>Nama lengkap<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Tuliskan nama Anda"/></label><label>Konfirmasi kehadiran<select value={attendance} onChange={e=>setAttendance(e.target.value)}><option>Hadir</option><option>Belum dapat hadir</option></select></label><label>Jumlah tamu<select value={guestCount} onChange={e=>setGuestCount(e.target.value)}><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option></select></label><label>Ucapan & doa<textarea rows="3" value={wish} onChange={e=>setWish(e.target.value)} placeholder="Tulis pesan terbaik Anda..."/></label><button className="lux-submit">KIRIM KONFIRMASI <ArrowRight size={15}/></button></form>}</section>
    <section className="lux-closing"><div className="lux-ornament">✳</div><h2>We look forward<br/>to seeing you.</h2><p>Terima kasih telah menjadi bagian dari cerita kami.</p><button onClick={copyLink} className="lux-share">{copied?'LINK COPIED':'SHARE THIS INVITATION'} <Copy size={14}/></button><span className="lux-signature">{invite.title}</span></section>
    <footer className="lux-footer">CRAFTED WITH CARE BY <b>SUNDAYKALE</b><span>© 2026 · ALL RIGHTS RESERVED</span></footer>
   </div>}
