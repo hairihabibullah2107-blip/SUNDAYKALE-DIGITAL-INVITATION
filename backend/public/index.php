@@ -96,6 +96,16 @@ try {
         json_response(['data'=>$stmt->fetchAll()]);
     }
 
+    if (preg_match('#^/api/v1/me/invitations/slug/([a-z0-9-]+)$#', $path, $m) && $method === 'GET') {
+        $user = require_auth();
+        $stmt = db()->prepare('SELECT id,slug,event_type,title,status,event_start_at,event_end_at,timezone,venue_name,venue_address,maps_url,content FROM invitations WHERE slug=:slug AND owner_id=:owner LIMIT 1');
+        $stmt->execute(['slug'=>$m[1],'owner'=>$user['id']]);
+        $invite = $stmt->fetch();
+        if (!$invite) json_response(['error'=>['code'=>'NOT_FOUND','message'=>'Undangan tidak ditemukan.']], 404);
+        if (is_string($invite['content'])) $invite['content'] = json_decode($invite['content'], true) ?: [];
+        json_response(['data'=>$invite]);
+    }
+
     if (preg_match('#^/api/v1/invitations/([a-z0-9-]+)$#', $path, $m) && $method === 'GET') {
         $stmt = db()->prepare("SELECT slug,event_type,title,event_start_at,event_end_at,timezone,venue_name,venue_address,maps_url,content FROM invitations WHERE slug=:slug AND status='published' AND (expires_at IS NULL OR expires_at>NOW()) LIMIT 1");
         $stmt->execute(['slug'=>$m[1]]);
