@@ -84,6 +84,21 @@ function Studio(){
  <div className={`preview-panel preview-${selectedDesign}`}><div className="preview-top"><span><Eye size={15}/> LIVE PREVIEW</span><span>MOBILE VIEW · 390 PX</span></div><div className="phone-frame"><div className="phone-screen"><div className="phone-topline">SUNDAYKALE INVITATION · {activeDesign.name}</div><div className="phone-design-art"><span>{selectedDesign==='blue-floral'?'✿':selectedDesign==='olive-green'?'❧':'❀'}</span><small>TOGETHER WITH OUR FAMILIES</small></div><div className="phone-invite-copy"><span>YOU ARE INVITED TO</span><h2>{form.title||'Your beautiful day'}</h2><i>{form.date?new Date(form.date+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'Date to be announced'}</i><p>{form.message}</p><div className="phone-details"><span><Clock3 size={14}/>{form.time} WITA</span><span><MapPin size={14}/>{form.venue||'Lokasi acara'}</span></div><div className="phone-rsvp">KONFIRMASI KEHADIRAN</div></div></div></div><p className="preview-caption">Pratinjau konsep · detail dapat disunting kembali melalui akun.</p></div></div></div></main><Footer/></>;
 }
 function BotanicalScene({variant='rose'}){return <div className={`lux-botanical-scene botanical-${variant}`} aria-hidden="true"><i/><i/><i/><i/><i/><i/></div>}
+function WeddingArtwork({designId='pastel-garden'}) {
+ const blue = designId === 'blue-floral';
+ const olive = designId === 'olive-green';
+ const ink = blue ? '#496d91' : olive ? '#68765a' : '#9c7880';
+ const wash = blue ? '#d8e6f0' : olive ? '#e1e7d9' : '#f0dfe0';
+ return <svg className={'wedding-artwork artwork-'+designId} viewBox='0 0 760 470' role='img' aria-label='Ilustrasi watercolor pernikahan'>
+  <defs><linearGradient id='wedding-wash' x1='0' y1='0' x2='1' y2='1'><stop stopColor={wash} stopOpacity='.08'/><stop offset='.55' stopColor={wash} stopOpacity='.8'/><stop offset='1' stopColor='#fff' stopOpacity='.1'/></linearGradient><filter id='wedding-blur'><feGaussianBlur stdDeviation='9'/></filter></defs>
+  <path d='M24 175Q88 18 242 70T520 55Q686 28 738 175L695 354Q536 402 376 358T65 360Z' fill='url(#wedding-wash)' filter='url(#wedding-blur)'/>
+  {blue ? <g stroke={ink} fill='none' strokeWidth='5' opacity='.7'><path d='M235 330V176Q380 -18 525 176V330M260 330V184Q380 24 500 184V330'/><path d='M220 176Q380 -42 540 176M220 176H540'/><path d='M340 330V235Q380 190 420 235V330M325 235Q380 168 435 235'/><path d='M300 330h160M280 350h200'/></g> : olive ? <g fill='none' stroke={ink} strokeWidth='4' opacity='.68'><path d='M105 355Q125 200 72 78M122 350Q180 205 195 70M650 355Q620 190 690 85M630 350Q560 190 550 70'/><path d='M72 78q-52 -8 -45 -55q45 4 45 55M72 78q45 -18 65 -58q-47 -4 -65 58M195 70q-48 -5 -60 -52q48 0 60 52M195 70q48 -20 55 -63q-47 5 -55 63M690 85q-47 -8 -56 -52q48 0 56 52M690 85q46 -18 58 -58q-48 2 -58 58'/><path d='M250 350Q380 320 510 350' stroke='#b69a65' strokeWidth='3'/><path d='M300 350V210Q380 120 460 210V350' stroke='#b69a65'/></g> : <g fill='none' stroke={ink} strokeWidth='4' opacity='.72'><path d='M240 348V185Q380 10 520 185V348M262 348V190Q380 48 498 190V348'/><path d='M222 185Q380 -25 538 185'/><path d='M310 348V235Q380 165 450 235V348' stroke='#b99a83'/><path d='M290 348h180'/></g>}
+  <g fill={blue?'#8faecb':olive?'#9ba98a':'#e2b6bd'} opacity='.82'>{Array.from({length:10},(_,n)=><circle key={n} cx={70+n*67} cy={330+(n%3)*13} r={n%2?18:25}/>)}</g>
+  {Array.from({length:9},(_,i)=><g key={i} transform={'translate('+(75+i*77)+' '+(300+(i%3)*18)+')'} fill={blue?'#a7bfd5':olive?'#b5bd9d':'#efcbd0'} opacity='.85'><circle r='8' cy='-12'/><circle r='8' cx='11' cy='-3'/><circle r='8' cx='7' cy='10'/><circle r='8' cx='-7' cy='10'/><circle r='8' cx='-11' cy='-3'/><circle r='5' fill='#c5a36d'/></g>)}
+  <path d='M40 390Q180 360 380 388T720 390M65 405Q200 380 380 402T690 405' fill='none' stroke={ink} strokeWidth='2' opacity='.45'/>
+ </svg>;
+}
+function InvitationOrnaments({designId='pastel-garden'}) { const glyph=designId==='blue-floral'?'✿':designId==='olive-green'?'❧':'❀'; return <div className={'invitation-ornaments ornaments-'+designId} aria-hidden='true'><span>{glyph}</span><span>{glyph}</span><span>{glyph}</span><i/><i/><i/></div>; }
 function Invitation(){
  const {slug}=useParams();
  const [items]=useInvites();
@@ -132,21 +147,10 @@ function Invitation(){
  async function copyLink(){try{await navigator.clipboard.writeText(window.location.href);setCopied(true);}catch{setCopied(false);}}
  const eventKind=invite.type||invite.event_type||'Perayaan';
  const coverImage=/(ulang|birthday)/i.test(eventKind)?'https://images.unsplash.com/photo-1768767289640-6a79085a9895?auto=format&fit=crop&w=1600&q=90':/aqiqah/i.test(eventKind)?'https://images.unsplash.com/photo-1765956807683-ad558e88f23d?auto=format&fit=crop&w=1600&q=90':'https://images.unsplash.com/photo-1744804298093-07e5cb188a5f?auto=format&fit=crop&w=1600&q=90';
- return <main className={`lux-invitation lux-cinematic lux-watercolor lux-theme-${designId} tone-${tone} ${opened ? "invitation-opened" : ""}`}>
+ return <main className={`lux-invitation lux-cinematic lux-watercolor lux-theme-${designId} tone-${tone} invitation-design-${designId} ${opened ? "invitation-opened" : ""}`}>
   <div className={`lux-cover lux-cover-photo ${opened ? "lux-cover-opened" : ""}`} style={{'--cover-image':`url("${coverImage}")`}}>
    <div className="lux-cover-photo-shade"/><div className="lux-cinematic-rays" aria-hidden="true"/><div className="lux-petal-field" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
-   <div className="lux-cover-frame"/><div className="watercolor-venue" aria-hidden="true">
-    <svg viewBox="0 0 760 470" role="presentation">
-     <defs><linearGradient id="wc-wash" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#dce8ee" stopOpacity=".05"/><stop offset=".55" stopColor="#c8dce6" stopOpacity=".56"/><stop offset="1" stopColor="#e8e4d9" stopOpacity=".12"/></linearGradient><filter id="wc-soft"><feGaussianBlur stdDeviation="7"/></filter></defs>
-     <path d="M50 160 Q110 15 250 76 T520 60 Q690 28 720 170 L690 330 Q550 390 390 350 T80 345Z" fill="url(#wc-wash)" opacity=".75" filter="url(#wc-soft)"/>
-     <g fill="#879b63" opacity=".75"><path d="M92 275Q70 190 105 90Q137 190 116 276Z"/><path d="M135 270Q120 165 160 70Q188 175 154 278Z"/><path d="M590 275Q570 175 610 65Q642 175 620 278Z"/><path d="M640 276Q625 180 665 105Q690 190 666 276Z"/></g>
-     <g fill="#aab98c" opacity=".7"><circle cx="82" cy="250" r="33"/><circle cx="145" cy="245" r="28"/><circle cx="610" cy="245" r="34"/><circle cx="678" cy="250" r="29"/><circle cx="210" cy="282" r="25"/><circle cx="548" cy="280" r="28"/></g>
-     <g stroke="#c2a77d" strokeWidth="4" fill="none" opacity=".82"><path d="M268 276V160Q380 20 492 160V276"/><path d="M285 276V164Q380 54 475 164V276"/><path d="M250 160Q380 0 510 160"/><path d="M250 160H510"/><path d="M267 276H493"/></g>
-     <g fill="#e9e5dc" stroke="#c7b48f" strokeWidth="2"><path d="M333 278V177Q380 125 427 177V278Z"/><path d="M322 178Q380 112 438 178"/><path d="M315 278H445"/></g>
-     <g stroke="#b9a17e" strokeWidth="3" fill="none" opacity=".82"><path d="M210 310h38v-48h-38zM202 262h54M218 310v18m22-18v18"/><path d="M512 310h38v-48h-38zM504 262h54M520 310v18m22-18v18"/><path d="M150 345h45m-40-10v20m30-20v20M565 345h45m-40-10v20m30-20v20"/></g>
-     <g fill="#d6c7a7" opacity=".8"><circle cx="260" cy="320" r="4"/><circle cx="500" cy="320" r="4"/><circle cx="380" cy="302" r="5"/></g>
-     <path d="M120 350Q380 325 640 350" fill="none" stroke="#c7b48f" strokeWidth="2" opacity=".55"/>
-    </svg></div>
+   <div className="lux-cover-frame"/><div className="watercolor-venue"><WeddingArtwork designId={designId}/></div><InvitationOrnaments designId={designId}/>
    <div className="lux-brandline"><span>SUNDAYKALE</span><span>AN INVITATION · {eventKind.toUpperCase()}</span></div>
    <div className="lux-cover-main">
     <span className="lux-kicker">TOGETHER WITH OUR FAMILIES</span>
