@@ -1,81 +1,43 @@
-# SUNDAYKALE API — production implementation plan
+# SUNDAYKALE API — PHP + MySQL
 
-This repository currently contains a React/Vite frontend prototype. The SQL schema in `database/schema.sql` is the proposed MySQL data foundation; it has **not** been executed against a database.
+Backend API awal untuk target hosting PHP 8.2+ dan MySQL 8. Ini fondasi implementasi; integrasi frontend React dan pengujian di hosting masih harus dilakukan.
 
-## Hosting target
+## Setup hosting
 
-Designed for a Hostinger plan that supports PHP 8.2+ and MySQL 8. Confirm the selected plan's PHP version, database limits, upload limits, and cron support before deployment.
+1. Buat database MySQL dan user database dari panel Hostinger.
+2. Jalankan SQL dari database/schema.sql melalui phpMyAdmin. Jika hosting tidak mengizinkan CREATE DATABASE/USE, pilih database yang sudah dibuat lalu jalankan bagian mulai dari CREATE TABLE; sesuaikan atau hapus dua baris pertama SQL.
+3. Salin config/local.php.example menjadi config/local.php, lalu isi kredensial database. File local.php dikecualikan dari Git.
+4. Arahkan document root domain ke folder backend/public atau pasang backend di subfolder domain dengan aturan rewrite yang sesuai.
+5. Pastikan HTTPS aktif dan PHP memiliki ekstensi PDO MySQL serta mbstring.
+6. Uji endpoint /api/v1/health. Hasil yang diharapkan adalah status ok dan database connected.
+7. Buat super admin pertama melalui SSH/terminal hosting: php backend/bin/create-admin.php. Script hanya mengizinkan pembuatan admin jika belum ada admin.
 
-## Suggested backend structure
+Jangan pernah mengunggah file local.php, password database, atau kredensial pembayaran ke GitHub.
 
-```
-backend/
-  public/
-    index.php
-    .htaccess
-  app/
-    Controllers/
-    Middleware/
-    Models/
-    Services/
-  config/
-    app.php
-    database.php
-  storage/
-    uploads/
-  routes/
-    api.php
-  .env.example
-database/
-  schema.sql
-```
+## Endpoint yang tersedia
 
-## API contract
+- GET /api/v1/health — cek API dan koneksi MySQL.
+- GET /api/v1/csrf — mengambil token CSRF sesi.
+- POST /api/v1/auth/register — membuat akun customer.
+- POST /api/v1/auth/login — login berbasis session.
+- POST /api/v1/auth/logout — logout dengan CSRF.
+- GET /api/v1/me — profil sesi aktif.
+- GET /api/v1/templates?event_type=wedding — katalog template terbit.
+- GET /api/v1/invitations/{slug} — undangan publik yang sudah diterbitkan.
+- POST /api/v1/invitations/{slug}/rsvp — simpan RSVP.
+- GET /api/v1/admin/overview — ringkasan khusus admin.
+- POST /api/v1/admin/templates — membuat template oleh admin.
 
-All endpoints use `/api/v1`. JSON responses use `{ "data": ..., "message": "..." }`; errors use an appropriate HTTP status and `{ "error": { "code": "...", "message": "..." } }`.
+## Keamanan
 
-### Public
-- `GET /templates?event_type=&page=` — published template catalog.
-- `GET /invitations/{slug}` — published invitation and public-safe content.
-- `POST /invitations/{slug}/rsvp` — validate guest name, attendance, guest count and message; apply rate limiting.
-- `GET /invitations/{slug}/guestbook` — approved public wishes only.
+- Password disimpan dengan password_hash dan diverifikasi dengan password_verify.
+- Query database menggunakan PDO prepared statements.
+- Session cookie menggunakan HttpOnly, SameSite=Lax, dan Secure saat HTTPS.
+- Login mengganti session ID; endpoint perubahan data admin memerlukan token CSRF.
+- Endpoint admin memeriksa role pada server.
+- Batasi akses folder config dan storage dari web; idealnya hanya folder public menjadi document root.
+- Tambahkan rate limit login/RSVP, validasi upload, backup, dan audit logging sebelum layanan dibuka untuk umum.
 
-### Authenticated customer
-- `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /me`.
-- `GET /me/invitations`, `POST /me/invitations`, `PATCH /me/invitations/{id}`, `POST /me/invitations/{id}/publish`.
-- `POST /me/invitations/{id}/media` — authenticated multipart upload with MIME, size and ownership checks.
+## Batas implementasi saat ini
 
-### Admin
-- `GET /admin/overview`.
-- CRUD `/admin/templates`, `/admin/plans`, `/admin/invitations`, `/admin/users`.
-- `GET /admin/invitations/{id}/rsvps`, `GET /admin/invitations/{id}/guests`.
-- `POST /admin/invitations/{id}/guests/{guestId}/check-in`.
-
-### Payments
-- `POST /payments/checkout` creates a pending payment with a server-generated invoice.
-- `POST /payments/webhook/{provider}` verifies provider signature before changing payment status.
-- Never accept a client-side claim that a payment is paid.
-
-## Security requirements
-
-1. Use password hashing with PHP `password_hash()` / `password_verify()`; never store plaintext PINs or passwords.
-2. Use server-side sessions or short-lived signed tokens, HTTPS, CSRF protection for cookie sessions, secure/HttpOnly/SameSite cookies, and role checks on every admin endpoint.
-3. Use PDO prepared statements. Keep database credentials and payment secrets in server-side environment configuration only.
-4. Validate ownership for every customer invitation and uploaded file. Generate random guest tokens; do not expose sequential database IDs publicly.
-5. Validate uploads by detected MIME type, extension allowlist, size limit and image decoding. Store outside executable public paths where possible; generate random filenames.
-6. Rate-limit login, RSVP and webhook endpoints. Verify payment webhook signatures and make webhook processing idempotent.
-7. Log admin changes without logging passwords, tokens, payment secrets or unnecessary personal data.
-8. Back up MySQL and uploaded media; define retention and deletion procedures.
-
-## Delivery sequence
-
-1. Provision staging PHP/MySQL and run `database/schema.sql`.
-2. Implement health check, database connection and authentication.
-3. Implement template and invitation CRUD, then public invitation and RSVP endpoints.
-4. Implement media uploads and admin management.
-5. Integrate one payment provider only after merchant account and webhook credentials are ready.
-6. Add QR guest check-in, automated tests, backups and production monitoring.
-
-## Important
-
-Do not publish the current browser-only admin as a secure administration system. Do not connect this project to the SANDIKALE Kasir or Digital Showroom databases.
+Backend belum dihubungkan ke frontend React. Endpoint daftar/ubah/hapus undangan admin, upload media, payment gateway, webhook, guest check-in, dan manajemen paket masih tahap berikutnya. Jangan anggap dashboard demo browser sebagai panel admin produksi.
