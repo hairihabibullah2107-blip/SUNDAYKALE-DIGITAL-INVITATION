@@ -48,7 +48,7 @@ function Studio(){
  const [busy,setBusy]=useState(false),[error,setError]=useState('');
  useEffect(()=>{localStorage.removeItem('sk-pending-studio-form');},[]);
  const nav=useNavigate();const set=(k,v)=>setForm(p=>({...p,[k]:v}));
- const eventTypes={'Pernikahan':'wedding','Ulang Tahun':'birthday','Aqiqah':'aqiqah','Khitan':'khitan','Wisuda':'graduation','Acara keluarga':'family'};
+ const eventTypes={'Pernikahan':'wedding','Lamaran':'engagement','Ulang Tahun':'birthday','Aqiqah':'aqiqah','Khitan':'khitan','Wisuda':'graduation','Acara keluarga':'family','Acara perusahaan':'corporate','Acara lainnya':'other'};
  async function save(e){
   e.preventDefault();setBusy(true);setError('');
   try{
